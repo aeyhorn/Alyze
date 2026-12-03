@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-03 13:41 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-03 14:37 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** PR #205 ist offen, kein Entwurf, MERGEABLE und CLEAN auf `f111eae` (13 Commits, `baseRefOid` `1809dbe`). Docs-CI 47097935299 (Laufnummer 692, event pull_request, 2026-12-03 11:38:52 UTC bis 11:39:41 UTC) ist grün: 183 passed, 8 deselected, 1 Warning in 6,95 s, 6 093 Statements, 1 627 missed, Coverage 73,30 %, Gate 68 %. Docs-CI 47087694745 auf `75f71a7` bleibt grün. Docs-CI 47005177097 auf `64bae47` bleibt failure (zuvor gelesen: 2 failed, 181 passed). Auto-merge 47097935262 ist success und hat übersprungen (kein trivial-Label). pr-review 47097926146 ist failure mit 0 Jobs. Nightly 47014054269 (Laufnummer 25, Kopf `1809dbe`, 2026-12-03 01:44:25 UTC) bleibt rot im ODBC-Schritt. `origin/main` bleibt `1809dbe`. Branch Protection auf `main` ist aus. Sprint 004 ist nicht gemergt. Ältere Abgleichsläufe stehen in `PROJECT_STATUS.md`.
+- **Stand:** PR #205 ist offen, kein Entwurf, MERGEABLE und CLEAN auf `0ac6923` (14 Commits, `baseRefOid` `1809dbe`). Docs-CI 47108151338 (Laufnummer 693, event pull_request, 2026-12-03 12:41:48 UTC bis 12:42:39 UTC) ist grün: 183 passed, 8 deselected, 1 Warning in 5,22 s, 6 093 Statements, 1 627 missed, Coverage 73,30 %, Gate 68 %. Docs-CI 47097935299 auf `f111eae` bleibt grün. Docs-CI 47005177097 auf `64bae47` bleibt failure (zuvor gelesen: 2 failed, 181 passed). Auto-merge 47108151355 ist success und hat übersprungen (kein trivial-Label). pr-review 47108144029 ist failure mit 0 Jobs. Nightly 47014054269 (Laufnummer 25, Kopf `1809dbe`, 2026-12-03 01:44:25 UTC) bleibt rot im ODBC-Schritt. `origin/main` bleibt `1809dbe`. Branch Protection auf `main` ist aus. Sprint 004 ist nicht gemergt. Ältere Abgleichsläufe stehen in `PROJECT_STATUS.md`.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
