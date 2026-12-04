@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-04 20:40 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-04 21:38 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Code liegt auf `origin/main` (`71e8726`). Offen bleiben Branch Protection (`main` meldet `protected` false), `prod` ohne Protection Rules, die nächtliche ODBC-Installation (Nightly 47262971612, Laufnummer 26, failure) und der ungültige PR-Review-Workflow. Docs-PR #206 ist offen, kein Entwurf, MERGEABLE, mergeStateStatus UNSTABLE, 20 Commits, Kopf `8004936`, `baseRefOid` `1809dbe`. Docs-CI 47399852644 (Laufnummer 723, pull_request, angelegt 2026-12-04 18:38:20 UTC, aktualisiert 18:39:10 UTC) ist failure: 31 failed, 152 passed, 8 deselected, 2 Warnings in 6,28 s, Coverage 67,18 % (6 093 Statements, 2 000 missed), Gate 68 % verfehlt. Pytest installierte `opentelemetry-api` 1.46.0 und structlog 26.1.0. Die Fehler sind `TypeError` in `opentelemetry._logs.get_logger`, aufgerufen aus `fastapi/telemetry/_api.py`. Der letzte grüne Docs-CI 47378249140 auf `d029051` installierte 1.45.3 und blieb bei 183 passed, 73,30 %. Der Produkt-Diff von `8004936` gegen `1809dbe` bleibt die zwei Doku-Dateien. Auto-merge 47399852304 (Laufnummer 700) ist success und hat übersprungen (`PR_LABELS` `[]`). pr-review 47399841440 (Laufnummer 730) ist failure mit 0 Jobs. Dieser Lauf mergt nicht. Ältere Abgleichsläufe stehen in `PROJECT_STATUS.md`.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`71e8726`). Offen bleiben Branch Protection (`main` meldet `protected` false), `prod` ohne Protection Rules, die nächtliche ODBC-Installation (Nightly 47262971612, Laufnummer 26, failure) und der ungültige PR-Review-Workflow. Docs-PR #206 ist offen, kein Entwurf, MERGEABLE, mergeStateStatus UNSTABLE, 21 Commits, Kopf `0ca814b`, `baseRefOid` `1809dbe`. Docs-CI 47410874331 (Laufnummer 724, pull_request, angelegt 2026-12-04 19:41:13 UTC, aktualisiert 19:42:10 UTC) ist failure: 31 failed, 152 passed, 8 deselected, 2 Warnings in 7,34 s, Coverage 67,18 % (6 093 Statements, 2 000 missed), Gate 68 % verfehlt. Pytest installierte `opentelemetry-api` 1.46.0 und structlog 26.1.0. Die Fehler sind `TypeError` in `opentelemetry._logs.get_logger`, aufgerufen aus `fastapi/telemetry/_api.py`. Der letzte grüne Docs-CI 47378249140 auf `d029051` installierte 1.45.3 und blieb bei 183 passed, 73,30 %. Der Produkt-Diff von `0ca814b` gegen `1809dbe` bleibt die zwei Doku-Dateien. Auto-merge 47410874085 (Laufnummer 701) ist success und hat übersprungen (`PR_LABELS` `[]`). pr-review 47410861956 (Laufnummer 731) ist failure mit 0 Jobs. Dieser Lauf mergt nicht. Ältere Abgleichsläufe stehen in `PROJECT_STATUS.md`.
 
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
