@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-04 13:37 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-04 14:38 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** PR #206 ist offen, kein Entwurf, MERGEABLE und CLEAN auf `299ed03` (13 Commits, `baseRefOid` `1809dbe`). Docs-CI 47327128988 (Laufnummer 716, event pull_request, 2026-12-04 11:39:10 UTC bis 11:40:00 UTC) ist success: Pytest 183 passed, 8 deselected, 1 Warning in 6,52 s, 6 093 Statements, 1 627 missed, Coverage 73,30 %, Gate 68 % erreicht; der Docker-Smoke-Test benennt `bdx-intelligence:ci-smoke` und druckt import ok. Ruff (595 Fehler) und mypy (74 Fehler in 17 Dateien) bleiben advisory. Docs-CI 47317829258 auf `7331d9f` bleibt grün (183 passed, 5,48 s, 73,30 %). Docs-CI 47290925275 auf `61c059c` bleibt failure (pip-Timeout, Pytest grün). Auto-merge 47327128867 ist success und hat übersprungen (kein trivial-Label). pr-review 47327120783 ist failure mit 0 Jobs (Laufnummer 723). Nightly 47262971612 (Laufnummer 26, Kopf `1809dbe`) bleibt der neueste Integrationslauf und ist failure. `origin/main` bleibt `1809dbe`. Branch Protection auf `main` ist aus. Sprint 004 ist nicht gemergt. Das Datum in Europe/Paris ist weiter 2026-12-04, dieser Lauf geht auf `sync/status-20261204` weiter und öffnet keinen zweiten Doku-PR. PR #205 bleibt offen. Ältere Abgleichsläufe stehen in `PROJECT_STATUS.md`.
+- **Stand:** PR #206 ist offen, kein Entwurf, MERGEABLE und CLEAN auf `b4dfe15` (14 Commits, `baseRefOid` `1809dbe`). Docs-CI 47336033205 (Laufnummer 717, event pull_request, 2026-12-04 12:37:56 UTC bis 12:38:47 UTC) ist success: Pytest 183 passed, 8 deselected, 1 Warning in 8,01 s, 6 093 Statements, 1 627 missed, Coverage 73,30 %, Gate 68 % erreicht; der Docker-Smoke-Test benennt `bdx-intelligence:ci-smoke` und druckt import ok. Ruff (595 Fehler) und mypy (74 Fehler in 17 Dateien) bleiben advisory. Docs-CI 47327128988 auf `299ed03` bleibt grün (183 passed, 6,52 s, 73,30 %). Docs-CI 47290925275 auf `61c059c` bleibt failure (pip-Timeout, Pytest grün). Auto-merge 47336033229 ist success und hat übersprungen (kein trivial-Label). pr-review 47336020513 ist failure mit 0 Jobs (Laufnummer 724). Nightly 47262971612 (Laufnummer 26, Kopf `1809dbe`) bleibt der neueste Integrationslauf und ist failure. `origin/main` bleibt `1809dbe`. Branch Protection auf `main` ist aus. Sprint 004 ist nicht gemergt. Das Datum in Europe/Paris ist weiter 2026-12-04, dieser Lauf geht auf `sync/status-20261204` weiter und öffnet keinen zweiten Doku-PR. PR #205 bleibt offen. Ältere Abgleichsläufe stehen in `PROJECT_STATUS.md`.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
