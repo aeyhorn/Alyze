@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-04 06:37 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-04 07:39 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** PR #206 ist offen, kein Entwurf, MERGEABLE und CLEAN auf `c90bebf` (6 Commits, `baseRefOid` `1809dbe`). Docs-CI 47267956971 (Laufnummer 709, event pull_request, 2026-12-04 04:37:41 UTC bis 04:38:38 UTC) ist success: 183 passed, 8 deselected, 1 Warning in 8,73 s, 6 093 Statements, 1 627 missed, Coverage 73,30 %, Gate 68 % erreicht. Docs-CI 47260534200 auf `97c6b6a` bleibt grün (183 passed, 6,05 s, 73,30 %). Auto-merge 47267956974 ist success und hat übersprungen (kein trivial-Label). pr-review 47267949785 ist failure mit 0 Jobs (Laufnummer 716). Nightly 47262971612 (Laufnummer 26, Kopf `1809dbe`) bleibt der neueste Integrationslauf und ist failure. `origin/main` bleibt `1809dbe`. Branch Protection auf `main` ist aus. Sprint 004 ist nicht gemergt. Das Datum in Europe/Paris ist weiter 2026-12-04, dieser Lauf geht auf `sync/status-20261204` weiter und öffnet keinen zweiten Doku-PR. PR #205 bleibt offen. Ältere Abgleichsläufe stehen in `PROJECT_STATUS.md`.
+- **Stand:** PR #206 ist offen, kein Entwurf, MERGEABLE und CLEAN auf `afa86dc` (7 Commits, `baseRefOid` `1809dbe`). Docs-CI 47275303170 (Laufnummer 710, event pull_request, 2026-12-04 05:38:00 UTC bis 05:38:44 UTC) ist success: 183 passed, 8 deselected, 1 Warning in 6,26 s, 6 093 Statements, 1 627 missed, Coverage 73,30 %, Gate 68 % erreicht. Docs-CI 47267956971 auf `c90bebf` bleibt grün (183 passed, 8,73 s, 73,30 %). Auto-merge 47275303145 ist success und hat übersprungen (kein trivial-Label). pr-review 47275296469 ist failure mit 0 Jobs (Laufnummer 717). Nightly 47262971612 (Laufnummer 26, Kopf `1809dbe`) bleibt der neueste Integrationslauf und ist failure. `origin/main` bleibt `1809dbe`. Branch Protection auf `main` ist aus. Sprint 004 ist nicht gemergt. Das Datum in Europe/Paris ist weiter 2026-12-04, dieser Lauf geht auf `sync/status-20261204` weiter und öffnet keinen zweiten Doku-PR. PR #205 bleibt offen. Ältere Abgleichsläufe stehen in `PROJECT_STATUS.md`.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
