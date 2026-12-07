@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-07 02:39 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-07 03:35 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Code liegt auf `origin/main` (`1809dbe`). Der CI-Gate ist 68 %. Dieselbe Produktfassung war in CI 47717302627 (2026-12-06 23:37 UTC, `097b822`) grün: 183 passed, 8 deselected, Coverage 73,30 %. Der spätere Docs-CI 47723405000 (2026-12-07 00:35 UTC, `65d1e67`, nur Doku-Delta) ist rot: 2 failed, 181 passed, Coverage 73 %. Beide Fehler sind `test_lateness_scrap_when_no_material_context` und `test_lateness_waiting_idle` (`LatenessCause` fehlt, `causes.classified` count 0). Geschlossene Aufträge zählen nur als verspätet, wenn das Abschlussdatum nach dem Fälligkeitsdatum liegt; die Tests schließen etwa eine Stunde vor dem Lauf mit `due_days=-1`, deshalb fiel derselbe Baum nach UTC-Mitternacht um. Der Analytics-Kalendertest bleibt zeitstabil (R004). Offen: Branch Protection (`main` ungeschützt), `prod` ohne Protection Rules, Nightly-ODBC (Run 47644055462, Schritt „Install ODBC Driver 18“) und `pr-review.yml` (Workflow-Datei, Run 47723399525, keine Jobs). Dieser Lauf mergt nicht und ändert keinen Produktcode.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`1809dbe`). Der CI-Gate ist 68 %. Abgerechnete Docs-CI 47730404846 (2026-12-07 01:39 UTC, `6490a89`, nur Doku-Delta) ist grün: 183 passed, 8 deselected, 1 warning in 7,76 s, Coverage 73,30 % (6 093 Statements, 1 627 missed). Dieselbe Produktfassung war in CI 47717302627 grün und in Docs-CI 47723405000 (00:35 UTC, `65d1e67`) rot: 2 failed, 181 passed (`test_lateness_scrap_when_no_material_context`, `test_lateness_waiting_idle`). Der Analytics-Kalendertest bleibt zeitstabil (R004). Offen: Branch Protection (`main` ungeschützt), `prod` ohne Protection Rules, Nightly-ODBC (Run 47644055462, Schritt „Install ODBC Driver 18“) und `pr-review.yml` (Workflow-Datei, Run 47730400919, keine Jobs). PR #209 ist offen, mergeable und clean. Dieser Lauf mergt nicht und ändert keinen Produktcode.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
