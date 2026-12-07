@@ -1,6 +1,6 @@
 ﻿# BDX Intelligence – Project Status
 
-> **Zuletzt aktualisiert:** 2026-12-07 01:34 (UTC+1)
+> **Zuletzt aktualisiert:** 2026-12-07 02:39 (UTC+1)
 > _Diese Zeile muss bei jeder Bearbeitung dieses Dokuments auf das aktuelle Datum + Uhrzeit gesetzt werden (siehe `AGENTS.md`, Abschnitt „Dokumentation“)._
 
 | Sprint | Scope | Status |
@@ -8,7 +8,7 @@
 | 001 | SAP read-only collector, event store, REST/CLI | ✅ complete (operational on DEV) |
 | 002 | BDE adapter, machine adapter, incremental reading | ✅ complete (operational on DEV) |
 | 003 | Event publishing (MQTT/Kafka), dashboard UI, SAP write-back | ✅ complete (MQTT/Kafka built, no broker yet; write-back DRY_RUN-verified) |
-| 004 | CI/CD pipeline, quality-gate agents, integration tests, HOTL prompts | 🟡 on `origin/main` — branch protection, `prod` reviewers, nightly ODBC still open |
+| 004 | CI/CD pipeline, quality-gate agents, integration tests, HOTL prompts | 🟡 on `origin/main` — branch protection, `prod` reviewers, nightly ODBC still open; docs CI 47723405000 failed two lateness tests |
 | 005 | Quote-to-Promise cockpit (parallel inquiry evaluation) | ✅ merged – needs migration + Q2P SAP grants + optional Quoter on DEV |
 | Promise | Promise Platform (Offer/Gaps/Agents/Portal) | ✅ merged (#41) – deploy migrations `007`+`008`; vision: `docs/VISION_PROMISE_PLATFORM.md` |
 | TBD | Multi-company SAP, SSO/SCIM, container deployment | ⬜ open (SQL login script ready) |
@@ -17,11 +17,13 @@ Test suite: unit tests on SQLite in-memory + optional integration against DEV SA
 
 ## Git snapshot (reconciled 2026-12-07)
 
-`origin/main` is `1809dbe` (2026-11-30, `docs(dora): weekly metrics snapshot`). This run started from a clean tree at that commit. No product pull request is open. Older docs PRs titled `docs: reconcile project status and goals` are still open and unmerged. This run updates `sync/status-20261207` and does not merge.
+`origin/main` is `1809dbe` (2026-11-30, `docs(dora): weekly metrics snapshot`). This run continues `sync/status-20261207` (PR #209, already open) from a clean tree at that commit. The branch was 2 commits ahead (`097b822`, `65d1e67`), docs only; the product tree matches `origin/main`. No product pull request is open. Older docs PRs titled `docs: reconcile project status and goals` stay open and unmerged. This run does not merge and does not open a second docs PR for this date.
 
-Last push CI on `main`: success for `71e8726` (run 44880160970, 2026-11-21). The same product tree was tested again in CI 47717302627 (2026-12-06 23:37 UTC, commit `097b822`, docs-only delta): 183 passed, 8 deselected, 1 warning, coverage 73.30 % against the 68 % gate. Last green Deploy to DEV: run 44880160990 for `71e8726` (2026-11-21 07:27 UTC). `bdx-intelligence/.runtime/last-deploy-sha` on `main` is still `6ccc036` and lags Actions.
+Last push CI on `main`: success for `71e8726` (run 44880160970, 2026-11-21). The same product tree passed again in CI 47717302627 (2026-12-06 23:37 UTC, commit `097b822`): 183 passed, 8 deselected, 1 warning, coverage 73.30 % against the 68 % gate. The later docs CI 47723405000 (run number 777, pull_request, commit `65d1e67`, 2026-12-07 00:35–00:36 UTC) failed in pytest: 2 failed, 181 passed, 8 deselected, 1 warning in 5.86 s, coverage 73 % (6 093 statements, 1 642 missed). The gate was still met; the job failed on the tests. `test_lateness_scrap_when_no_material_context` and `test_lateness_waiting_idle` raised `AttributeError` because `classify_lateness` wrote no `LatenessCause` rows (`causes.classified` count 0). Both tests close an order about one hour before the run with `due_days=-1`. A closed order counts as late only when the close date is after the due date, so the same product tree passed at 23:38 UTC on 2026-12-06 and failed after UTC midnight. Docker smoke succeeded. Ruff and mypy stayed advisory success. This run does not change product code.
 
-`main` is not branch-protected. The `prod` environment has no protection rules. Nightly integration run 47644055462 (2026-12-06, head `1809dbe`) fails in step "Install ODBC Driver 18". `pr-review.yml` fails as a workflow file (run 47717289399, no jobs).
+Last green Deploy to DEV: run 44880160990 for `71e8726` (2026-11-21 07:27 UTC). `bdx-intelligence/.runtime/last-deploy-sha` on `main` is still `6ccc036` and lags Actions.
+
+`main` is not branch-protected (`protection.enabled` false, required checks off). Rulesets length 0. Environments `CURSOR_API_KEY`, `dev` and `prod` have no protection rules. Nightly integration run 47644055462 (2026-12-06, head `1809dbe`, run number 28) fails in step "Install ODBC Driver 18". No integration run exists for 2026-12-07 yet; the cron is `0 3 * * *` UTC and this run is before that slot. `pr-review.yml` fails as a workflow file (run 47723399525, run number 784, zero jobs). Auto-merge 47723405004 (run number 754) succeeded and skipped (no `trivial` label). PR #209 is MERGEABLE and UNSTABLE. Lint Cleanup 47651752962 remains a failure and left `origin/chore/ruff-cleanup-20261206` at `63bdfdb` with no open ruff pull request.
 
 ---
 
@@ -201,6 +203,7 @@ Cloud-Anforderungen R001–R004 im Code geliefert (Branch `cursor/data-use-requi
 |---|---|
 | **R005 DEV host enablement** | `alembic upgrade head` → `008`; run `docs/sql/grant_q2p_readonly.sql`; set `QUOTER_ENABLED=true` + `QUOTER_BASE_URL`; optional `bdx-collect seed-shift-calendar` |
 | **Sprint 004 ops** | Tree is on `origin/main` (`1809dbe`). Remaining: branch protection (`main` unprotected), `prod` reviewers, nightly ODBC install (run 47644055462) |
+| **Lateness tests after UTC midnight** | Docs CI 47723405000: `test_lateness_scrap_when_no_material_context` and `test_lateness_waiting_idle` fail when a close about one hour ago shares the due date. Product tree matches the green run 47717302627. Not fixed in this docs run. |
 | **Configure repo secrets + environments** | `CURSOR_API_KEY`, `DEV_SSH_*`, `PROD_SSH_*`, `SAP_DB_*`, `SL_*`, `POSTGRES_DSN`; `prod` env with required reviewers; branch protection requiring `ci.yml` |
 | SQL login `bdx_readonly` on LDSAP | Reset/collect via `scripts/Fix-DevSapAccess.ps1` (Windows admin + Docker context `remote-prod`). Template: `docs/sql/reset_bdx_readonly.sql` (no password in git). Host-only collect: `scripts/fix-dev-sap-access.sh`. |
 | Deploy `docker-compose.yml` on 192.168.82.33 | after the SQL login exists; PG is already there |
