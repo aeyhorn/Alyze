@@ -1,6 +1,6 @@
 ﻿# BDX Intelligence – Project Status
 
-> **Zuletzt aktualisiert:** 2026-12-07 18:36 (UTC+1)
+> **Zuletzt aktualisiert:** 2026-12-07 19:37 (UTC+1)
 > _Diese Zeile muss bei jeder Bearbeitung dieses Dokuments auf das aktuelle Datum + Uhrzeit gesetzt werden (siehe `AGENTS.md`, Abschnitt „Dokumentation“)._
 
 | Sprint | Scope | Status |
@@ -8,7 +8,7 @@
 | 001 | SAP read-only collector, event store, REST/CLI | ✅ complete (operational on DEV) |
 | 002 | BDE adapter, machine adapter, incremental reading | ✅ complete (operational on DEV) |
 | 003 | Event publishing (MQTT/Kafka), dashboard UI, SAP write-back | ✅ complete (MQTT/Kafka built, no broker yet; write-back DRY_RUN-verified) |
-| 004 | CI/CD pipeline, quality-gate agents, integration tests, HOTL prompts | 🟡 on `origin/main` — branch protection, `prod` reviewers, nightly ODBC still open; settled docs CI 47868836899 green (183 passed) |
+| 004 | CI/CD pipeline, quality-gate agents, integration tests, HOTL prompts | 🟡 on `origin/main` — branch protection, `prod` reviewers, nightly ODBC still open; settled docs CI 47880814615 green (183 passed) |
 | 005 | Quote-to-Promise cockpit (parallel inquiry evaluation) | ✅ merged – needs migration + Q2P SAP grants + optional Quoter on DEV |
 | Promise | Promise Platform (Offer/Gaps/Agents/Portal) | ✅ merged (#41) – deploy migrations `007`+`008`; vision: `docs/VISION_PROMISE_PLATFORM.md` |
 | TBD | Multi-company SAP, SSO/SCIM, container deployment | ⬜ open (SQL login script ready) |
@@ -17,13 +17,13 @@ Test suite: unit tests on SQLite in-memory + optional integration against DEV SA
 
 ## Git snapshot (reconciled 2026-12-07)
 
-`origin/main` is `1809dbe` (2026-11-30, `docs(dora): weekly metrics snapshot`). This run continues `sync/status-20261207` (PR #209, open, not merged). Before this commit the branch was 18 commits ahead (`097b822` through `5b230bc`), docs only; the product tree matches `origin/main`. No product pull request is open. 195 open pull requests, all documentation: 187 titled `docs: reconcile project status and goals`, plus 8 with other docs titles (#2, #8, #19, #30, #38, #54, #60, #61). 211 remote tips are not in `origin/main` (178 `cursor/`, 28 `sync/status-*`, 5 `chore/ruff-cleanup-*`). This run does not merge and does not open a second docs PR for this date.
+`origin/main` is `9a742dd` (full `9a742ddb3f648f41854e63b64256a66e9254fd67`, 2026-12-07 17:59:30 UTC, `docs(dora): weekly metrics snapshot`, parent `1809dbe`). That commit changes only `bdx-intelligence/docs/dora-metrics.md`. The newest feature commit on `main` remains `71e8726`. This run continues `sync/status-20261207` (PR #209, open, not merged). Before this commit the branch was 19 commits ahead and 1 behind `origin/main` (head `fdd1ca4`, docs only). The missing commit is the DORA snapshot and does not touch these three documents. No product pull request is open. 196 open pull requests, all documentation: 188 titled `docs: reconcile project status and goals`, plus 8 with other docs titles (#2, #8, #19, #30, #38, #54, #60, #61). The additional reconcile PR is #210 (`cursor/bc-68c4d0ce-9edc-417c-8815-71a55257f316-e8f4`, head `1a111678`, 1 commit, open, mergeable, `mergeStateStatus` clean, base `9a742dd`). 212 remote tips are not in `origin/main` (179 `cursor/`, 28 `sync/status-*`, 5 `chore/ruff-cleanup-*`). This run does not merge and does not open a second docs PR for this date.
 
-Settled CI of `5b230bc` is run 47868836899 (number 793, pull_request, 2026-12-07 16:37–16:39 UTC): success. Pytest job 146802406378: 183 passed, 8 deselected, 1 warning in 5.38 s, coverage 73 % (6 093 statements, 1 627 missed) against the 68 % gate (reported total 73.30 %). Docker smoke succeeded. Ruff and mypy stayed advisory success. The previous settled docs CI 47855895835 (`3dc71d0`, 15:35–15:36 UTC) was also green on the same product tree (7.26 s, same counts). Docs CI 47723405000 (number 777, `65d1e67`, 00:35–00:36 UTC) failed two lateness tests (2 failed, 181 passed); that run is not the current result. Last push CI on `main` remains success for `71e8726` (run 44880160970, 2026-11-21 07:26 UTC). This run does not change product code.
+Settled CI of `fdd1ca4` is run 47880814615 (number 794, pull_request, 2026-12-07 17:36–17:37 UTC): success. Pytest job 146844702767: 183 passed, 8 deselected, 1 warning in 5.35 s, coverage 73 % (6 093 statements, 1 627 missed) against the 68 % gate (reported total 73.30 %). Docker smoke succeeded. Ruff and mypy stayed advisory success. The previous settled docs CI 47868836899 (`5b230bc`, 16:37–16:39 UTC) was also green (5.38 s, same counts). Docs CI 47723405000 (`65d1e67`, 00:35 UTC) failed two lateness tests (2 failed, 181 passed); that run is not the current result. `9a742dd` has zero workflow runs. Last push CI on `main` remains success for `71e8726` (run 44880160970, 2026-11-21 07:26 UTC). This run does not change product code.
 
 Last green Deploy to DEV: run 44880160990 for `71e8726` (2026-11-21 07:27 UTC). `bdx-intelligence/.runtime/last-deploy-sha` on `main` is still `6ccc036` and lags Actions. `last-deploy-at` is `2026-11-07 21:50:15 +01:00`.
 
-`main` reports `protected` false. The branch object this run includes `protection.enabled` false and required-status enforcement `off` (no contexts). Rulesets length 0. The protection resource returned HTTP 403, so the dedicated protection document was not re-read. Environments `CURSOR_API_KEY`, `dev` and `prod` have no protection rules. Nightly cron is `0 3 * * *` UTC. Newest nightly is run 47823822206 (2026-12-07 12:48 UTC, head `1809dbe`, run number 29, schedule) and fails in step "Install ODBC Driver 18" (job 146644850015); the notify step also failed. `pr-review.yml` fails as a workflow file (run 47868819827, run number 800, `5b230bc`, zero jobs). Auto-merge 47868836987 (run number 770) succeeded and skipped (no `trivial` label). Before this commit, PR #209 head `5b230bc` is MERGEABLE and `mergeStateStatus` CLEAN (18 commits, not a draft). Lint Cleanup 47651752962 remains a failure and left `origin/chore/ruff-cleanup-20261206` at `63bdfdb` (1 ahead, 0 behind) with no open ruff pull request. Queued and in-progress workflow lists were empty. `.env.example` on `main` disables the Service Layer dry-run guard (line 24, 16 characters). These three documents do not repeat that assignment, and this run does not edit `.env.example`.
+`main` reports `protected` false. The branch object this run includes `protection.enabled` false and required-status enforcement `off` (no contexts). Rulesets length 0. The protection resource returned HTTP 403, so the dedicated protection document was not re-read. Environments `CURSOR_API_KEY`, `dev` and `prod` have no protection rules. Nightly cron is `0 3 * * *` UTC. Newest nightly is run 47823822206 (2026-12-07 12:48 UTC, head `1809dbe`, run number 29, schedule) and fails in step "Install ODBC Driver 18" (job 146644850015); the notify step also failed. `pr-review.yml` fails as a workflow file (run 47880803287, run number 801, `fdd1ca4`, zero jobs). Auto-merge 47880814770 (run number 771) succeeded and skipped (no `trivial` label). At read time PR #209 (head `fdd1ca4`, 19 commits, not a draft) was mergeable and `mergeStateStatus` clean; its payload still named base sha `1809dbe` while `origin/main` was already `9a742dd`. Lint Cleanup 47651752962 remains a failure and left `origin/chore/ruff-cleanup-20261206` at `63bdfdb` (1 ahead, 1 behind) with no open ruff pull request. Queued and in-progress workflow lists were empty. `.env.example` on `main` disables the Service Layer dry-run guard (line 24, 16 characters). These three documents do not repeat that assignment, and this run does not edit `.env.example`.
 
 ---
 
@@ -153,9 +153,9 @@ code quality) without needing a database or SAP.
 
 * **The Sprint 004 tree is on `origin/main`.** Workflows, `scripts/`,
   `tests/integration/`, `tests/test_agents.py`, `src/bdx/agents/`, `AGENTS.md`,
-  `.cursor/prompts/*` and `.cursor/rules/*` are tracked. `HEAD` equals
-  `origin/main` at `1809dbe`. See the git snapshot above for CI, deploy, and
-  the still-open ops gaps.
+  `.cursor/prompts/*` and `.cursor/rules/*` are tracked. `origin/main` is
+  `9a742dd`, a DORA snapshot whose parent `1809dbe` already contained that
+  tree. See the git snapshot above for CI, deploy, and the still-open ops gaps.
 * **Required repo secrets before the HOTL loop is real**: `CURSOR_API_KEY`
   (triage + PR review), `DEV_SSH_HOST/USER/KEY/DEPLOY_PATH`, `PROD_SSH_*`,
   `SAP_DB_*`, `SL_*`, `POSTGRES_DSN` (for nightly integration). This run did
@@ -202,8 +202,8 @@ Cloud-Anforderungen R001–R004 im Code geliefert (Branch `cursor/data-use-requi
 | Item | Notes |
 |---|---|
 | **R005 DEV host enablement** | `alembic upgrade head` → `008`; run `docs/sql/grant_q2p_readonly.sql`; set `QUOTER_ENABLED=true` + `QUOTER_BASE_URL`; optional `bdx-collect seed-shift-calendar` |
-| **Sprint 004 ops** | Tree is on `origin/main` (`1809dbe`). Remaining: branch protection (`main` unprotected), `prod` reviewers, nightly ODBC install (run 47823822206) |
-| **Lateness tests, one red docs CI** | Docs CI 47723405000 (00:35 UTC, `65d1e67`) failed `test_lateness_scrap_when_no_material_context` and `test_lateness_waiting_idle` (2 failed, 181 passed). Settled docs CI 47855895835 (15:36 UTC, `3dc71d0`, same product tree) passed: 183 passed, 8 deselected, coverage 73 % in 7.26 s. Not fixed in this docs run. |
+| **Sprint 004 ops** | Tree is on `origin/main` (`9a742dd`, parent `1809dbe`). Remaining: branch protection (`main` unprotected), `prod` reviewers, nightly ODBC install (run 47823822206) |
+| **Lateness tests, one red docs CI** | Docs CI 47723405000 (00:35 UTC, `65d1e67`) failed `test_lateness_scrap_when_no_material_context` and `test_lateness_waiting_idle` (2 failed, 181 passed). Settled docs CI 47880814615 (17:37 UTC, `fdd1ca4`, same product tree) passed: 183 passed, 8 deselected, coverage 73 % in 5.35 s. Not fixed in this docs run. |
 | **Configure repo secrets + environments** | `CURSOR_API_KEY`, `DEV_SSH_*`, `PROD_SSH_*`, `SAP_DB_*`, `SL_*`, `POSTGRES_DSN`; `prod` env with required reviewers; branch protection requiring `ci.yml` |
 | SQL login `bdx_readonly` on LDSAP | Reset/collect via `scripts/Fix-DevSapAccess.ps1` (Windows admin + Docker context `remote-prod`). Template: `docs/sql/reset_bdx_readonly.sql` (no password in git). Host-only collect: `scripts/fix-dev-sap-access.sh`. |
 | Deploy `docker-compose.yml` on 192.168.82.33 | after the SQL login exists; PG is already there |
