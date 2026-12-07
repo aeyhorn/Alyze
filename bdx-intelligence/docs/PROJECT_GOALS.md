@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-07 17:37 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-07 18:36 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Code liegt auf `origin/main` (`1809dbe`). Der CI-Gate ist 68 %. Abgerechnete Docs-CI 47855895835 (2026-12-07 15:36 UTC, `3dc71d0`, nur Doku-Delta) ist grün: 183 passed, 8 deselected, 1 warning in 7,26 s, Coverage 73 % (6 093 Statements, 1 627 missed, gemeldet 73,30 %). Dieselbe Produktfassung war in Docs-CI 47844210015 grün (6,30 s) und in Docs-CI 47723405000 (00:35 UTC, `65d1e67`) rot: 2 failed, 181 passed (`test_lateness_scrap_when_no_material_context`, `test_lateness_waiting_idle`). Der Analytics-Kalendertest bleibt zeitstabil (R004). Offen: Branch Protection (`main` meldet `protected` false; das Branch-Objekt nennt `protection.enabled` false und Enforcement `off`; die Protection-Ressource antwortete mit HTTP 403), `prod` ohne Protection Rules, Nightly-ODBC (Run 47823822206, Nummer 29, 2026-12-07 12:48 UTC, Schritt „Install ODBC Driver 18“) und `pr-review.yml` (Workflow-Datei, Run 47855874051, Nummer 799, `3dc71d0`, keine Jobs). PR #209 ist offen; Head `3dc71d0` ist MERGEABLE und `mergeStateStatus` CLEAN. Dieser Lauf mergt nicht und ändert keinen Produktcode.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`1809dbe`). Der CI-Gate ist 68 %. Abgerechnete Docs-CI 47868836899 (2026-12-07 16:39 UTC, `5b230bc`, nur Doku-Delta) ist grün: 183 passed, 8 deselected, 1 warning in 5,38 s, Coverage 73 % (6 093 Statements, 1 627 missed, gemeldet 73,30 %). Dieselbe Produktfassung war in Docs-CI 47855895835 grün (7,26 s) und in Docs-CI 47723405000 (00:35 UTC, `65d1e67`) rot: 2 failed, 181 passed (`test_lateness_scrap_when_no_material_context`, `test_lateness_waiting_idle`). Der Analytics-Kalendertest bleibt zeitstabil (R004). Offen: Branch Protection (`main` meldet `protected` false; das Branch-Objekt nennt `protection.enabled` false und Enforcement `off`; die Protection-Ressource antwortete mit HTTP 403), `prod` ohne Protection Rules, Nightly-ODBC (Run 47823822206, Nummer 29, 2026-12-07 12:48 UTC, Schritt „Install ODBC Driver 18“) und `pr-review.yml` (Workflow-Datei, Run 47868819827, Nummer 800, `5b230bc`, keine Jobs). PR #209 ist offen; Head `5b230bc` ist MERGEABLE und `mergeStateStatus` CLEAN. Dieser Lauf mergt nicht und ändert keinen Produktcode.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
