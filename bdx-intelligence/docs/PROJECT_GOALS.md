@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-11-21 08:20 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-08 23:35 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Baum liegt auf `origin/main`. Analytics-Kalendertest ist zeitstabil (R004); Branch Protection / `prod`-Reviewer und Nightly ODBC bleiben offen.
+- **Stand:** Sprint-004-Code liegt auf `origin/main`. Die Spitze ist `9a742dd` (2026-12-07 17:59 UTC, DORA-Snapshot, Eltern `1809dbe`); der neueste Feature-Commit bleibt `71e8726`. Von `71e8726` bis zu dieser Spitze ändert sich nur `dora-metrics.md`. Der CI-Gate ist 68 %. Abgerechnete Docs-CI 48167399198 (Nummer 823, erstellt 2026-12-08 21:37:58 UTC, aktualisiert 21:38:56 UTC, `38eb967`, nur Doku-Delta auf `sync/status-20261208`) ist grün: Pytest-Job 147835852475, 183 passed, 8 deselected, 1 warning in 5,52 s. Die TOTAL-Zeile meldet 73 % (6 093 Statements, 1 627 missed; Verhältnis 73,30 %, über dem Gate). Docker-Smoke (Job 147835852397) sowie Ruff (Job 147835851877) und mypy (Job 147835852591, advisory) sind grün. Die vorherige abgerechnete Docs-CI 48156003912 (`2b37826`, Nummer 822, aktualisiert 20:39:06 UTC, dieselbe Produktfassung) war ebenfalls grün: 183 passed in 5,67 s, dieselben Statement- und Miss-Zahlen. Die frühere rote Docs-CI 47954852511 (`8ea55a2`, 2 failed, 181 passed, 7,26 s, `test_lateness_scrap_when_no_material_context` und `test_lateness_waiting_idle`) bleibt ein vergangenes Ergebnis derselben Produktfassung. Der Analytics-Kalendertest bleibt zeitstabil (R004). `9a742dd` hat einen Workflow-Run, den Nightly 48076123921. Offen: Branch Protection (`main` meldet `protected` false; das Branch-Objekt nennt `protection.enabled` false und `enforcement_level` `off`; die Protection-Ressource antwortete mit HTTP 403), `prod` ohne Protection Rules, Nightly-ODBC (Run 48076123921, Nummer 30, 2026-12-08 13:59 UTC, Head `9a742dd`, Schritt „Install ODBC Driver 18“; Notify schlug ebenfalls fehl) und `pr-review.yml` (Workflow-Datei, Run 48167388060, Nummer 830, `38eb967`, keine Jobs). PR #209 (Head `63e53b3`, 24 Commits) ist mergeable und `mergeStateStatus` CLEAN; der Branch liegt 1 Commit hinter `origin/main` (Payload-Base `1809dbe`). PR #210 (Head `1a111678`, 1 Commit, Base `9a742dd`) ist mergeable und CLEAN. PR #211 (Head `38eb967`, 23 Commits, Base `9a742dd`) ist mergeable und `mergeStateStatus` CLEAN. Dieser Lauf setzt `sync/status-20261208` fort und lässt #209, #210 und #211 offen. Die CI des Commits, den dieser Lauf hinzufügt, steht hier noch nicht.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
@@ -25,7 +25,7 @@
 - **Status:** in Arbeit
 - **Ziel:** `docker-compose.yml` auf 192.168.82.33 betreiben. Postgres läuft dort bereits.
 - **Abhängigkeit:** G5 ist nicht mehr Voraussetzung für den laufenden DEV-Deploy.
-- **Stand:** DEV-Deploy war grün (2026-11-10). Offen laut R005: Schema head `008`, Q2P-Grants, Quoter ENABLED auf dem Host.
+- **Stand:** Letzter grüner Deploy to DEV ist Run 44880160990 für `71e8726` (2026-11-21 07:27 UTC). `.runtime/last-deploy-sha` auf `main` bleibt `6ccc036` und hinkt Actions hinterher. R005 (Schema head, Q2P-Grants, Quoter ENABLED) ist host-seitig nicht bestätigt. Dieser Lauf hat den Host nicht gelesen.
 - **Akzeptanz:** `collector` und `api` laufen im Compose-Stack, `/health/live` ist grün, `SL_DRY_RUN` bleibt auf dem DEV-Host `true`, bis ein Operator es bewusst umstellt.
 
 ### G7 – MQTT- oder Kafka-Broker
@@ -67,7 +67,7 @@
 
 - **Status:** erledigt als Code (Sprint 003). Broker und Deploy sind G6 und G7.
 - **Ziel:** Events publizieren, Dashboard, Service-Layer-Write-back mit Audit.
-- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge bleiben aus, bis ein Operator `SL_DRY_RUN` in der echten `.env` setzt. Committete Dateien setzen das Flag nie auf `false`.
+- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge auf dem Host bleiben aus, bis ein Operator die Dry-Run-Sperre in der echten `.env` öffnet. `.env.example` auf `main` lässt die Sperre aus (Zeile 24). Dieser Lauf ändert die Beispieldatei nicht.
 
 ## Geparkt
 
