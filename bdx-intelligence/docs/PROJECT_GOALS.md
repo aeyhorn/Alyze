@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-11-21 08:20 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-12 00:35 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Baum liegt auf `origin/main`. Analytics-Kalendertest ist zeitstabil (R004); Branch Protection / `prod`-Reviewer und Nightly ODBC bleiben offen.
+- **Stand:** Sprint-004-Code liegt auf `origin/main`. Die Spitze ist `9a742dd` (voll `9a742ddb3f648f41854e63b64256a66e9254fd67`, 2026-12-07 17:59 UTC, DORA-Snapshot, Eltern `1809dbe`). Von `71e8726` bis zu dieser Spitze ändert sich nur `bdx-intelligence/docs/dora-metrics.md` (11 Zeilen hin, 11 weg). Der neueste Feature-Commit bleibt `71e8726`. Der CI-Gate ist 68 %. Abgerechnete Docs-CI 48890455199 (Nummer 897, erstellt 2026-12-11 22:35:51 UTC, aktualisiert 22:36:49 UTC, `01a70b0`, nur Doku-Delta auf `sync/status-20261211`) ist grün: Pytest-Job 150355301173, 183 passed, 8 deselected, 1 warning in 6,16 s. Die TOTAL-Zeile meldet 73 % (6 093 Statements, 1 627 missed; Verhältnis 73,30 %). Das 68-%-Gate ist erreicht. Docker-Smoke (Job 150355301773) sowie Ruff (Job 150355301573) und mypy (Job 150355301757, advisory) sind grün. Auto-merge 48890455175 (Nummer 874, erstellt 2026-12-11 22:35:51 UTC, aktualisiert 22:36:00 UTC) ist grün; die Logzeile lautet „No 'trivial' label — skipping auto-merge.“ Dieselben zwei Lateness-Tests sind auf der Docs-CI 48683227106 (00:38 UTC, `dbfebd2`, 2 failed, 181 passed, Verhältnis 73,05 %) erneut fehlgeschlagen und auf `01a70b0` nicht. Die vorherige abgerechnete Docs-CI 48881251771 auf `99e8e30` war ebenfalls grün (183 passed, 6,50 s, Verhältnis 73,30 %). Offen: Branch Protection (`main` meldet `protected` false; `protection.enabled` false, `enforcement_level` `off`; Protection-Ressource HTTP 403), `prod` ohne Protection Rules, Nightly-ODBC (Run 48854507379, Nummer 33, erstellt 2026-12-11 19:05:54 UTC, aktualisiert 19:06:15 UTC, Head `9a742dd`, Schritt „Install ODBC Driver 18“; Notify fehlgeschlagen) und `pr-review.yml` (Run 48890446186, Nummer 904, `01a70b0`, keine Jobs, 2026-12-11 22:35:47 UTC). Der Cron bleibt `0 3 * * *` UTC. Kein Schedule-Lauf hat eine Erstellzeit am oder nach 2026-12-12. Ein Schedule-Lauf hat eine Erstellzeit am oder nach 2026-12-11 (Nightly 33). PR #214 (Head `01a70b0`, 24 Commits, Base `9a742dd`, Branch `sync/status-20261211`) ist mergeable und CLEAN. Die Sitzung startete auf `cursor/bc-850be17a-9c57-49ad-82d3-36dfee63b7d5-bf87` bei `9a742dd`. Das Pariser Datum ist 2026-12-12, deshalb legt dieser Lauf `sync/status-20261212` von `origin/main` an, öffnet einen Pull Request gegen `main` und lässt #209, #210, #211, #212, #213 und #214 offen. Die CI des Commits, den dieser Lauf hinzufügt, steht hier noch nicht.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
@@ -25,7 +25,7 @@
 - **Status:** in Arbeit
 - **Ziel:** `docker-compose.yml` auf 192.168.82.33 betreiben. Postgres läuft dort bereits.
 - **Abhängigkeit:** G5 ist nicht mehr Voraussetzung für den laufenden DEV-Deploy.
-- **Stand:** DEV-Deploy war grün (2026-11-10). Offen laut R005: Schema head `008`, Q2P-Grants, Quoter ENABLED auf dem Host.
+- **Stand:** Letzter grüner Deploy to DEV ist Run 44880160990 für `71e8726` (2026-11-21 07:27 UTC). `.runtime/last-deploy-sha` auf `main` bleibt `6ccc036` und hinkt Actions hinterher. R005 (Schema head, Q2P-Grants, Quoter ENABLED) ist host-seitig nicht bestätigt. Dieser Lauf hat den Host nicht gelesen.
 - **Akzeptanz:** `collector` und `api` laufen im Compose-Stack, `/health/live` ist grün, `SL_DRY_RUN` bleibt auf dem DEV-Host `true`, bis ein Operator es bewusst umstellt.
 
 ### G7 – MQTT- oder Kafka-Broker
@@ -67,7 +67,7 @@
 
 - **Status:** erledigt als Code (Sprint 003). Broker und Deploy sind G6 und G7.
 - **Ziel:** Events publizieren, Dashboard, Service-Layer-Write-back mit Audit.
-- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge bleiben aus, bis ein Operator `SL_DRY_RUN` in der echten `.env` setzt. Committete Dateien setzen das Flag nie auf `false`.
+- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge auf dem Host bleiben aus, bis ein Operator die Dry-Run-Sperre in der echten `.env` öffnet. `.env.example` auf `main` lässt die Sperre aus (Zeile 24). Dieser Lauf ändert die Beispieldatei nicht.
 
 ## Geparkt
 
