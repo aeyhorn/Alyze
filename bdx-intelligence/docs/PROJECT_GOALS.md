@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-14 03:36 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-14 04:34 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Code liegt auf `origin/main` (`9a742dd`, 2026-12-07). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Vor diesem Abgleich war der Arbeitsbaum sauber und identisch mit `origin/main`. `main` ist nicht geschützt. Die Nightly vom 2026-12-13 scheitert bei der ODBC-Installation, bevor pytest startet. `pr-review.yml` lädt nicht (doppeltes `env` im Schritt „Fetch PR diff“). Branch Protection, `prod`-Reviewer und Secrets bleiben offen.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`9a742dd`, 2026-12-07). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Vor diesem Abgleich war der Arbeitsbaum sauber und identisch mit `origin/main`. `main` ist nicht geschützt (`protected` false, `enforcement_level` off). Die abgerechnete Docs-CI von `5d99017` (Lauf 49199729064, Nummer 949) ist grün: 183 bestanden, 8 abgewählt, 1 Warnung in 5,06 s, Verhältnis 73,30 %. PR #217 ist mergeable und CLEAN (4 voraus, 0 zurück). Kein Schedule-Lauf hat eine Erstellzeit am oder nach 2026-12-14. Die Nightly 49138344370 (Nummer 35) scheitert weiter bei der ODBC-Installation. `pr-review.yml` lädt nicht (Lauf 49199722845, Nummer 956, keine Jobs). Branch Protection, `prod`-Reviewer und Secrets bleiben offen. Dieser Lauf mergt nicht. Die CI des Commits, den dieser Lauf hinzufügt, steht hier noch nicht.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
@@ -67,7 +67,7 @@
 
 - **Status:** erledigt als Code (Sprint 003). Broker und Deploy sind G6 und G7.
 - **Ziel:** Events publizieren, Dashboard, Service-Layer-Write-back mit Audit.
-- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge auf dem Host bleiben aus, bis ein Operator die Dry-Run-Sperre in der echten `.env` öffnet. Die Beispiel-`.env` lässt die Sperre an. Committete Dateien schalten die Sperre nicht ab.
+- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge auf dem Host bleiben aus, bis ein Operator die Dry-Run-Sperre in der echten `.env` öffnet. `.env.example` auf `main` schaltet die Sperre aus (Zeile 24). Dieser Lauf ändert die Beispieldatei nicht.
 
 ## Geparkt
 

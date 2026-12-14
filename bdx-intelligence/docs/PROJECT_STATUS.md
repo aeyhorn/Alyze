@@ -1,6 +1,6 @@
 # BDX Intelligence – Project Status
 
-> **Zuletzt aktualisiert:** 2026-12-14 03:36 (UTC+1)
+> **Zuletzt aktualisiert:** 2026-12-14 04:34 (UTC+1)
 > _Diese Zeile muss bei jeder Bearbeitung dieses Dokuments auf das aktuelle Datum + Uhrzeit gesetzt werden (siehe `AGENTS.md`, Abschnitt „Dokumentation“)._
 
 | Sprint | Scope | Status |
@@ -18,7 +18,11 @@ Test suite: unit tests on SQLite in-memory + optional integration against DEV SA
 
 ## Git snapshot (reconciled 2026-12-14)
 
-`origin/main` is `9a742dd` (2026-12-07 17:59 UTC, `docs(dora): weekly metrics snapshot`). The newest product commit is `71e8726` (#190, 2026-11-21). Commits after that only refresh `docs/dora-metrics.md`. Before this reconcile, HEAD matched `origin/main` and the working tree was clean. This branch only changes the status documents. No product pull request is open. Open pull requests are documentation reconciles, including #217 on `sync/status-20261214`. This run updates that branch and does not merge. Older `sync/status-*` and `cursor/*` documentation branches are still unmerged. Six `chore/ruff-cleanup-*` branches (weekly `ruff --fix`) are also unmerged; the latest, `chore/ruff-cleanup-20261213`, has no pull request.
+`origin/main` is `9a742dd` (full `9a742ddb3f648f41854e63b64256a66e9254fd67`, 2026-12-07 17:59 UTC, `docs(dora): weekly metrics snapshot`). The newest product commit is `71e8726` (#190, 2026-11-21). Commits after that only refresh `docs/dora-metrics.md`. Before this reconcile, the session matched `origin/main` and the working tree was clean. This branch only changes the status documents. No product pull request is open. 203 open pull requests (69 drafts) and 0 open issues. Title split: 195 `docs: reconcile project status and goals`, 5 `docs: reconcile project status, goals and requirements`, plus one each of `docs: Projektstatus, Ziele und Anforderungen an main abgleichen`, `docs: reconcile project status, goals and requirements with main`, and `docs: update PROJECT_STATUS.md – Sprint 004 complete`. The highest number is #217.
+
+At this read, `origin/sync/status-20261214` is `5d99017` (full `5d99017350827e4c89647b942001c0e652eda74e`, parent `7488447`, 2026-12-14 02:37:44 UTC), 4 ahead and 0 behind `origin/main` (41 insertions, 45 deletions, 2 files). PR #217 is open, not a draft, base `main` at `9a742dd`, head `5d99017`, mergeable, CLEAN. Docs CI 49199729064 (number 949, pull_request, created 2026-12-14 02:37:51 UTC, updated 02:38:45 UTC) is green: pytest job 151354201487, 183 passed, 8 deselected, 1 warning in 5.06 s. TOTAL 73 % (6 093 statements, 1 627 missed). Log line: required coverage of 68% reached, total coverage 73.30%. Docker smoke job 151354201461 succeeded. Ruff job 151354201568 and mypy job 151354201211 stayed advisory success. Auto-merge 49199728977 succeeded (number 926, job 151354200603). Log line: "No 'trivial' label — skipping auto-merge." pr-review 49199722845 failed (number 956, head `5d99017`, zero jobs, event push, created and updated 2026-12-14 02:37:48 UTC). The prior tip `7488447` docs CI 49192757512 (number 948) also completed success. Its auto-merge 49192757531 (number 925) succeeded, and pr-review 49192752298 (number 955) failed with zero jobs. This run continues `sync/status-20261214` and does not open a second pull request. The CI of the commit this run adds is not in this text. This run does not merge.
+
+No schedule run has a created time on or after 2026-12-14 (filter total 0, read 2026-12-14 04:34 UTC+1). Two schedule runs have a created time on or after 2026-12-13. Nightly 49138344370 (number 35, head `9a742dd`, created 2026-12-13 17:07:00 UTC, updated 17:07:12 UTC) still fails in "Install ODBC Driver 18" and "Notify on failure". Lint Cleanup 49149386999 (number 6, head `9a742dd`, created 2026-12-13 18:50:47 UTC) still fails in "Create trivial PR" after a green suite. The cron in `integration.yml` remains `0 3 * * *` UTC. The cron in `lint-cleanup.yml` remains `0 4 * * 0` UTC. `9a742dd` has seven workflow runs. `origin/chore/ruff-cleanup-20261213` stays `6a55ff0` (1 ahead, 0 behind, no open pull request). `origin/chore/ruff-cleanup-20261206` stays `63bdfdb` (1 ahead, 1 behind). 220 remote tips are not in `origin/main` (179 `cursor/`, 35 `sync/status-*`, 6 `chore/ruff-cleanup-*`). Queued, waiting, pending, requested, and in-progress workflow lists were empty. `main` is not protected (`protected` false, `protection.enabled` false, `enforcement_level` off). PR #216 on `sync/status-20261213` stays open (head `eb89003`, mergeable, CLEAN).
 
 ---
 
@@ -128,7 +132,7 @@ code quality) without needing a database or SAP.
 | Feature | Status | Notes |
 |---|---|---|
 | **`.github/workflows/ci.yml`** | ✅ on `origin/main` | push/PR to `main`: ruff (lint + format check), mypy on `src/bdx`, pytest with `--cov-fail-under=68`, Docker build smoke test (imports `bdx`). Working dir = `bdx-intelligence/`. Ruff and mypy are advisory (`continue-on-error`). |
-| **`.github/workflows/integration.yml`** | 🟡 on `origin/main`, nightly red | nightly cron `0 3 * * *` + `workflow_dispatch`; installs ODBC Driver 18 on Ubuntu, runs `pytest -m integration`; dry-run guard forced on by fixture — no real SAP writes possible. Latest run 2026-12-13 on `9a742dd` fails in the ODBC install (`gpg` cannot open `/dev/tty`, exit 2) before pytest starts. |
+| **`.github/workflows/integration.yml`** | 🟡 on `origin/main`, nightly red | nightly cron `0 3 * * *` + `workflow_dispatch`; installs ODBC Driver 18 on Ubuntu, runs `pytest -m integration`; dry-run guard forced on by fixture — no real SAP writes possible. Latest run 2026-12-13 on `9a742dd` (49138344370, number 35) fails in the ODBC install (`gpg` cannot open `/dev/tty`, exit 2) before pytest starts. No schedule run has a created time on 2026-12-14 (read 2026-12-14 04:34 UTC+1). |
 | **`.github/workflows/deploy-dev.yml`** | ✅ on `origin/main` | push to `main` → build image (`ghcr.io/<repo>/bdx-intelligence:dev` + `:sha-<sha>`), push to GHCR, SSH to DEV host, `docker compose pull`, run migrations, recreate `collector` + `api`, smoke test `/health/live` + `bdx-collect diagnose`. Aborts if the DEV host `.env` has the dry-run guard turned off. Last green run: 2026-11-21 for `#190`. |
 | **`.github/workflows/deploy-prod.yml`** | ✅ written | `workflow_dispatch` only; `prod` environment with required reviewers; extra inputs `run_migrations` and `confirm_sl_write` (must be `true`); pulls chosen `image_tag`, optional migrations, recreate services, smoke `/health/live` |
 | **`.github/workflows/ci-triage.yml`** | ✅ written | `workflow_run` on failed CI → `scripts/ci_triage.py` fetches failed job logs, runs a Cursor cloud agent (`composer-2.5`) to produce a root-cause comment, posts it on the PR. Opt-in via `CURSOR_API_KEY` secret (no-op + green without it) |
@@ -148,7 +152,7 @@ code quality) without needing a database or SAP.
 
 * The Sprint 004 tree is on `origin/main` (`9a742dd`). Nothing from this tree is still uncommitted. Product `HEAD` is not ahead of `origin/main`.
 * `main` is not protected (`protected: false`). The `prod` environment still needs required reviewers. Repo secrets for triage, deploy, and nightly integration remain an operator step.
-* Nightly integration on `9a742dd` is red. The 2026-12-13 run fails while installing ODBC Driver 18, before pytest.
+* Nightly integration on `9a742dd` is red. Run 49138344370 (number 35, 2026-12-13 17:07 UTC) fails while installing ODBC Driver 18, before pytest. No schedule run was created on 2026-12-14.
 * `pr-review.yml` does not run until the duplicate `env` block is removed. This reconcile does not change that workflow.
 
 ## Operational status (DEV, verified 2026-11-07)
@@ -193,7 +197,7 @@ R001–R004 and R006 are on `origin/main` (#188, #190). They are not waiting on 
 | Deploy on 192.168.82.33 | Last green DEV deploy is 2026-11-21 for `#190`. `.runtime/last-deploy-sha` on `main` is `6ccc036` and lags Actions. R005 is still open on the host. |
 | MQTT / Kafka broker | set `MQTT_ENABLED=true`+`MQTT_HOST` or `KAFKA_ENABLED=true`+`KAFKA_BOOTSTRAP_SERVERS`; `pip install -e .[mqtt]` / `.[kafka]` |
 | Run collector against PROD | read-only; but **needs a separate PG database** (or mode-prefixed `source_key`) to avoid mixing DEV/PROD data in `order_state`. Currently only single-order probes done |
-| SAP write-back real use | Real Service Layer writes stay off until an operator turns the dry-run guard off in the host `.env`. Checked-in files keep the guard on. Operations: release/close/cancel/report-production. |
+| SAP write-back real use | Real Service Layer writes stay off until an operator turns the dry-run guard off in the host `.env`. `.env.example` on `main` turns that guard off (line 24). This reconcile does not change that file. Operations: release/close/cancel/report-production. |
 | Multi-company SAP, SSO/SCIM | TBD |
 | Machine `User`/operator and `LastProdEnd` are empty in the feed | needs MDE-side configuration |
 
