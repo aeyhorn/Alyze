@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-14 10:35 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-14 11:33 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Code liegt auf `origin/main` (`9a742dd`, 2026-12-07). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Vor diesem Abgleich war der Arbeitsbaum sauber und identisch mit `origin/main`. `main` ist nicht geschützt (`protected` false, `enforcement_level` off). Die abgerechnete Docs-CI von `058b681` (Lauf 49245748696, Nummer 955) ist grün: 183 bestanden, 8 abgewählt, 1 Warnung in 5,44 s, Verhältnis 73,30 %. PR #217 ist mergeable und CLEAN (10 voraus, 0 zurück). Kein Schedule-Lauf hat eine Erstellzeit am oder nach 2026-12-14; der Slot 03:00 UTC am 2026-12-14 ist mit Filter 0 verstrichen (gelesen 2026-12-14 10:35 UTC+1). Die Nightly 49138344370 (Nummer 35) scheitert weiter bei der ODBC-Installation. `pr-review.yml` lädt nicht (Lauf 49245739080, Nummer 962, keine Jobs). Branch Protection, `prod`-Reviewer und Secrets bleiben offen. Dieser Lauf mergt nicht. Die CI des Commits, den dieser Lauf hinzufügt, steht hier noch nicht.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`9a742dd`, 2026-12-07). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Vor diesem Abgleich war der Arbeitsbaum sauber und identisch mit `origin/main`. `main` ist nicht geschützt (`protected` false, `enforcement_level` off). Die abgerechnete Docs-CI von `121bbaa` (Lauf 49255856320, Nummer 956) ist grün: 183 bestanden, 8 abgewählt, 1 Warnung in 5,91 s, Verhältnis 73,30 %. PR #217 ist mergeable und CLEAN (11 voraus, 0 zurück). Kein Schedule-Lauf hat eine Erstellzeit am oder nach 2026-12-14; der Slot 03:00 UTC am 2026-12-14 ist mit Filter 0 verstrichen (gelesen 2026-12-14 11:33 UTC+1). Die Nightly 49138344370 (Nummer 35) scheitert weiter bei der ODBC-Installation. `pr-review.yml` lädt nicht (Lauf 49255844193, Nummer 963, keine Jobs). Branch Protection, `prod`-Reviewer und Secrets bleiben offen. Dieser Lauf mergt nicht. Die CI des Commits, den dieser Lauf hinzufügt, steht hier noch nicht.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
