@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-14 21:33 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-14 22:35 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Code liegt auf `origin/main` (`9a742dd`, 2026-12-07). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Vor diesem Abgleich war der Arbeitsbaum sauber und identisch mit `origin/main`. `main` ist nicht geschützt (`protected` false, `enforcement_level` off). Die abgerechnete Docs-CI von `f5b7753` (Lauf 49374119185, Nummer 966) ist grün: 183 bestanden, 8 abgewählt, 1 Warnung in 4,81 s, Verhältnis 73,30 %. PR #217 ist mergeable und CLEAN (21 voraus, 0 zurück). Die Nightly 49363203739 (Nummer 36, 2026-12-14 18:41 UTC) scheitert bei der ODBC-Installation (`gpg` kann `/dev/tty` nicht öffnen, Exit 2). `pr-review.yml` lädt nicht (Lauf 49374104145, Nummer 973, Kopf `f5b7753`, keine Jobs). Branch Protection, `prod`-Reviewer und Secrets bleiben offen. Dieser Lauf mergt nicht. Die CI des Commits, den dieser Lauf hinzufügt, steht hier noch nicht.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`9a742dd`, 2026-12-07). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Vor diesem Abgleich war der Arbeitsbaum sauber und identisch mit `origin/main`. `main` ist nicht geschützt (`protected` false, `enforcement_level` off). Die abgerechnete Docs-CI von `ee869df` (Lauf 49386305620, Nummer 967) ist grün: 183 bestanden, 8 abgewählt, 1 Warnung in 5,35 s, Verhältnis 73,30 %. PR #217 ist mergeable und CLEAN (22 voraus, 0 zurück). Die Nightly 49363203739 (Nummer 36, 2026-12-14 18:41 UTC) scheitert bei der ODBC-Installation (`gpg` kann `/dev/tty` nicht öffnen, Exit 2). `pr-review.yml` lädt nicht (Lauf 49386293794, Nummer 974, Kopf `ee869df`, keine Jobs). Branch Protection, `prod`-Reviewer und Secrets bleiben offen. Dieser Lauf mergt nicht. Die CI des Commits, den dieser Lauf hinzufügt, steht hier noch nicht.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
