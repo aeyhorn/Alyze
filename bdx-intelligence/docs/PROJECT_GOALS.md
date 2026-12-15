@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-15 00:39 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-15 01:36 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Code liegt auf `origin/main` (`9a742dd`, 2026-12-07). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Vor diesem Abgleich war der Arbeitsbaum sauber und identisch mit `origin/main`. Das Paris-Datum ist 2026-12-15, daher startet dieser Lauf `sync/status-20261215` von `origin/main` und schreibt nicht auf `sync/status-20261214`. `main` ist nicht geschützt (`protected` false, `enforcement_level` off). Die abgerechnete Docs-CI von `0228e80` (Lauf 49410892869, Nummer 969) ist grün: 183 bestanden, 8 abgewählt, 1 Warnung in 5,19 s, Verhältnis 73,30 %. PR #217 ist mergeable und CLEAN (24 voraus, 0 zurück, Kopf `0228e80`). Die Nightly 49363203739 (Nummer 36, 2026-12-14 18:41 UTC) scheitert bei der ODBC-Installation (`gpg` kann `/dev/tty` nicht öffnen, Exit 2). `pr-review.yml` lädt nicht (Lauf 49410881685, Nummer 976, Kopf `0228e80`, keine Jobs). Branch Protection, `prod`-Reviewer und Secrets bleiben offen. Dieser Lauf mergt nicht. Die CI des Commits, den dieser Lauf hinzufügt, steht hier noch nicht.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`b428b07`, 2026-12-15 00:00 UTC, nur `docs/dora-metrics.md` seit `9a742dd`). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Das Paris-Datum ist 2026-12-15, daher schreibt dieser Lauf weiter auf `sync/status-20261215` (PR #218) und öffnet keinen zweiten PR. Der Branch lag bei `6a9d3e9` einen Commit hinter `origin/main`; dieser Lauf mergt `origin/main` dort hinein (`e8e31ba`) und lässt den Pull Request offen. `main` ist nicht geschützt (`protected` false, `enforcement_level` off, Rulesets 0). `prod` hat keine Protection-Rules. Die Docs-CI von `6a9d3e9` (Lauf 49421544234, Nummer 970) ist grün: 183 bestanden, 8 abgewählt, 1 Warnung in 6,39 s, Verhältnis 73,30 %. PR #219 auf `cursor/sync-agent-usage-08c7` (`cc428f1`) ist offen; seine Docs-CI 49425596891 (Nummer 971) ist rot: 2 fehlgeschlagen, 181 bestanden, Abdeckung 73,05 % (`test_lateness_scrap_when_no_material_context`, `test_lateness_waiting_idle`). Die Nightly 49363203739 (Nummer 36, Kopf `9a742dd`, 2026-12-14 18:41 UTC) scheitert weiter bei der ODBC-Installation. DORA-Lauf 49424805387 (Nummer 6) ist grün und hat `b428b07` erzeugt. `pr-review.yml` lädt nicht (Lauf 49421521857, Nummer 977, keine Jobs). Branch Protection, `prod`-Reviewer und Secrets bleiben offen. Dieser Lauf mergt keinen Pull Request. Die CI des Commits, den dieser Lauf hinzufügt, steht hier noch nicht.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
