@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-16 22:36 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-16 23:33 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Code liegt auf `origin/main` (`b428b07`, 2026-12-15 00:00 UTC). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Diese Sitzung setzt `sync/status-20261216` fort (PR #220) und lässt den Cursor-Branch ungepusht. Vor diesem Commit ist PR #220 mergeable und UNSTABLE, Kopf `ad5331c`. Die Docs-CI darauf (Lauf 1016) hat Pytest grün (183 bestanden, 5,84 s, 73,30 %) und scheitert im Docker-Smoke an HTTP 429 von auth.docker.io. Die Ruleset-Liste hat Länge 0. Das Branch-Objekt von `main` meldet `protected` false, `protection.enabled` false und Required-Status-Checks mit Enforcement `off` (Contexts 0, Checks 0). Der Branch-Protection-Endpunkt antwortete HTTP 403, deshalb kommt von dort kein weiteres Flag. `prod` hat keine Protection-Rules und es gibt keinen `prod`-Branch (HTTP 404). Die Nightly 49813969662 (Nummer 38, 2026-12-16 13:59 UTC) scheitert beim Installieren von ODBC Driver 18, bevor Pytest startet. `pr-review.yml` lädt nicht (doppelter `env`-Block, Lauf 1023, keine Jobs). Secrets, Reviewer und Branch Protection bleiben offen. Details: Git-Snapshot in `PROJECT_STATUS.md`.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`b428b07`, 2026-12-15 00:00 UTC). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Diese Sitzung startet auf `cursor/project-documentation-synchronization-and-status-c53e` (gleich `origin/main`, sauber) und setzt `sync/status-20261216` fort (PR #220). Der Cursor-Branch liegt nicht auf `origin`. Vor diesem Commit ist PR #220 mergeable und CLEAN, Kopf `65ba131`. Die Docs-CI darauf (Lauf 1017, 2026-12-16 21:36 UTC) ist grün: Pytest 183 bestanden, 5,27 s, 73,30 % (6 093 Anweisungen, 1 627 offen). Docker-Smoke hat das Image gebaut und den Entrypoint-Import bestätigt. Ruff und mypy blieben beratend grün. Auto-merge 994 hat geloggt `No 'trivial' label — skipping auto-merge.` Die Ruleset-Liste hat Länge 0. Das Branch-Objekt von `main` meldet `protected` false, `protection.enabled` false und Required-Status-Checks mit Enforcement `off` (Contexts 0, Checks 0). Der Branch-Protection-Endpunkt antwortete HTTP 403, deshalb kommt von dort kein weiteres Flag. `prod` hat keine Protection-Rules und es gibt keinen `prod`-Branch (HTTP 404). Die Nightly 49813969662 (Nummer 38, 2026-12-16 13:59 UTC) scheitert beim Installieren von ODBC Driver 18, bevor Pytest startet. `pr-review.yml` lädt nicht (doppelter `env`-Block im Schritt "Fetch PR diff", Lauf 1024, keine Jobs). Secrets, Reviewer und Branch Protection bleiben offen. Details: Git-Snapshot in `PROJECT_STATUS.md`.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
