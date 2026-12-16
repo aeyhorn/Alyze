@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-12-16 18:36 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-16 19:34 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,7 +10,7 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Code liegt auf `origin/main` (`b428b07`, 2026-12-15 00:00 UTC). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Diese Sitzung setzt `sync/status-20261216` fort (PR #220) und lässt den Cursor-Branch ungepusht. Vor diesem Commit ist PR #220 mergeable und CLEAN, Kopf `0fddd77`. Die Docs-CI darauf (Lauf 1012) ist grün: 183 bestanden, 5,19 s, 73,30 %. Die Ruleset-Liste hat Länge 0. Das Branch-Objekt von `main` meldet `protected` false, `protection.enabled` false und Required-Status-Checks mit Enforcement `off` (Contexts leer). Der Branch-Protection-Endpunkt antwortete HTTP 403, deshalb kommt von dort kein weiteres Flag. `prod` hat keine Protection-Rules und es gibt keinen `prod`-Branch (HTTP 404). Die Nightly 49813969662 (Nummer 38, 2026-12-16 13:59 UTC) scheitert beim Installieren von ODBC Driver 18, bevor Pytest startet. `pr-review.yml` lädt nicht (doppelter `env`-Block, Lauf 1019, keine Jobs). Secrets, Reviewer und Branch Protection bleiben offen. Details: Git-Snapshot in `PROJECT_STATUS.md`.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`b428b07`, 2026-12-15 00:00 UTC). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Diese Sitzung setzt `sync/status-20261216` fort (PR #220) und lässt den Cursor-Branch ungepusht. Vor diesem Commit ist PR #220 mergeable und CLEAN, Kopf `232d864`. Die Docs-CI darauf (Lauf 1013) ist grün: 183 bestanden, 5,80 s, 73,30 %. Die Ruleset-Liste hat Länge 0. Das Branch-Objekt von `main` meldet `protected` false, `protection.enabled` false und Required-Status-Checks mit Enforcement `off` (Contexts 0, Checks 0). Der Branch-Protection-Endpunkt antwortete HTTP 403, deshalb kommt von dort kein weiteres Flag. `prod` hat keine Protection-Rules und es gibt keinen `prod`-Branch (HTTP 404). Die Nightly 49813969662 (Nummer 38, 2026-12-16 13:59 UTC) scheitert beim Installieren von ODBC Driver 18, bevor Pytest startet. `pr-review.yml` lädt nicht (doppelter `env`-Block, Lauf 1020, keine Jobs). Secrets, Reviewer und Branch Protection bleiben offen. Details: Git-Snapshot in `PROJECT_STATUS.md`.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
