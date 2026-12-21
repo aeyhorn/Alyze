@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-11-21 08:20 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-19 23:33 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,14 +10,14 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Baum liegt auf `origin/main`. Analytics-Kalendertest ist zeitstabil (R004); Branch Protection / `prod`-Reviewer und Nightly ODBC bleiben offen.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`b428b07`, 2026-12-15 00:00 UTC). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Diese Sitzung startet mit HEAD `b428b07` (gleich `origin/main`, sauber); der Worktree-Branch davor war `cursor/project-documentation-sync-coordinator-ec3e`. Das Paris-Datum ist 2026-12-19, deshalb setzt dieser Lauf `sync/status-20261219` fort. Der Cursor-Branch liegt nicht auf `origin`. Vor diesem Push ist `origin/sync/status-20261219` `3d601ed` (2026-12-19 21:35 UTC), 23 voraus und 0 zurück. PR #223 ist der einzige offene PR für diesen Kopf, nicht Entwurf, mergeable und CLEAN (Basis `b428b07`, Kopf `3d601ed`, 23 Commits). Dieser Lauf lässt PR #223 offen und mergt nicht. `origin/sync/status-20261218` ist `9d9a103` (2026-12-18 22:34 UTC), 24 voraus und 0 zurück. PR #222 ist der einzige offene PR für diesen Kopf, nicht Entwurf, mergeable und CLEAN (Basis `b428b07`, Kopf `9d9a103`, 24 Commits). Dieser Lauf lässt PR #222 offen und mergt nicht. `origin/sync/status-20261217` bleibt `daa16ed` (24 voraus und 0 zurück). PR #221 bleibt CLEAN. Die Docs-CI auf `3d601ed` (Lauf 1089, Run 50542692809, erstellt 2026-12-19 21:35 UTC, aktualisiert 21:36 UTC) ist grün: Pytest 183 bestanden, 8 abgewählt, 1 Warnung, 4,08 s, Abdeckung 73,30 % (6 093 Anweisungen, 1 627 offen). Der Diff von `4793caa` nach `3d601ed` ändert nur `PROJECT_STATUS.md` und `PROJECT_GOALS.md`. Die Logzeile ist `Required test coverage of 68% reached. Total coverage: 73.30%`. Docker-Smoke hat das Image gebaut und der Entrypoint-Schritt hat `import ok` gedruckt. Ruff und mypy blieben beratend grün. Auto-merge 50542692801 (Workflow-Laufnummer 1066, erstellt 2026-12-19 21:35 UTC, aktualisiert 21:35 UTC) hat geloggt `No 'trivial' label — skipping auto-merge.` Die Ruleset-Liste hat Länge 0. Das Branch-Objekt von `main` meldet `protected` false, `protection.enabled` ist vorhanden und false, und Required-Status-Checks haben Enforcement `off` (Contexts 0, Checks 0). Der Branch-Protection-Endpunkt antwortete HTTP 403 (`Resource not accessible by integration`), deshalb kommt von dort kein weiteres Flag. `prod` hat keine Protection-Rules und es gibt keinen `prod`-Branch (HTTP 404). Die Nightly 50467868204 (Nummer 41, 2026-12-19 08:56 UTC) scheitert beim Installieren von ODBC Driver 18, bevor Pytest startet. Die Logzeile ist `gpg: cannot open '/dev/tty': No such device or address`, Exit 2. Der Cron bleibt `0 3 * * *` UTC. Der vorherige Schedule-Lauf ist Nummer 40 (2026-12-18 09:14 UTC). Ein Schedule-Lauf mit Erstellzeit 2026-12-19 03:00 UTC fehlt. Nummer 41 ist der neueste Schedule-Lauf. Dieser Lesezugriff ist 2026-12-19 22:33 UTC. `pr-review.yml` lädt nicht (doppelter `env`-Block im Schritt "Fetch PR diff", Lauf 1096, Kopf `3d601ed`, keine Jobs, erstellt und aktualisiert 2026-12-19 21:35:38 UTC). Secrets, Reviewer und Branch Protection bleiben offen. Details: Git-Snapshot in `PROJECT_STATUS.md`.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
 
 - **Status:** offen
 - **Ziel:** Read-only SQL-Login auf LDSAP, damit der Collector ohne Windows-Integrated-Auth im Container läuft.
-- **Stand:** Skripte `create_bdx_readonly.sql` / `reset_bdx_readonly.sql` + Automatisierung `scripts/Fix-DevSapAccess.ps1` (R006). Login/CONNECT auf LDSAP war zuletzt fehlgeschlagen (Dashboard-Stand eingefroren); Reset muss einmal als Windows-Admin gegen LDSAP laufen.
+- **Stand:** Skripte `create_bdx_readonly.sql` / `reset_bdx_readonly.sql` + Automatisierung `scripts/Fix-DevSapAccess.ps1` (R006, auf `origin/main` via #190). Login/CONNECT auf LDSAP war zuletzt fehlgeschlagen (Dashboard-Stand eingefroren); Reset muss einmal als Windows-Admin gegen LDSAP laufen.
 - **Akzeptanz:** Login angelegt, Collector verbindet sich damit read-only. Kein Schreibrecht auf dem SAP-SQL-Server.
 
 ### G6 – Container-Deploy auf dem Docker-Host
@@ -25,14 +25,14 @@
 - **Status:** in Arbeit
 - **Ziel:** `docker-compose.yml` auf 192.168.82.33 betreiben. Postgres läuft dort bereits.
 - **Abhängigkeit:** G5 ist nicht mehr Voraussetzung für den laufenden DEV-Deploy.
-- **Stand:** DEV-Deploy war grün (2026-11-10). Offen laut R005: Schema head `008`, Q2P-Grants, Quoter ENABLED auf dem Host.
+- **Stand:** Letzter grüner Deploy to DEV in `docs/dora-metrics.md` ist 2026-11-21 für `71e8726` (#190). `.runtime/last-deploy-sha` auf `main` bleibt `6ccc036` (2026-11-07) und hinkt Actions hinterher. R005 (Schema head `008`, Q2P-Grants, Quoter ENABLED) ist host-seitig offen.
 - **Akzeptanz:** `collector` und `api` laufen im Compose-Stack, `/health/live` ist grün, `SL_DRY_RUN` bleibt auf dem DEV-Host `true`, bis ein Operator es bewusst umstellt.
 
 ### G7 – MQTT- oder Kafka-Broker
 
 - **Status:** offen
 - **Ziel:** Gebaute Publisher gegen einen echten Broker laufen lassen.
-- **Stand:** `MqttPublisher` / `KafkaPublisher` / `RecordingPublisher` und Diagnose über `build_all_publishers` (R002). `MQTT_ENABLED=false`, kein Broker konfiguriert.
+- **Stand:** `MqttPublisher` / `KafkaPublisher` / `RecordingPublisher` und Diagnose über `build_all_publishers` (R002, auf `origin/main`). `MQTT_ENABLED=false`, kein Broker konfiguriert.
 - **Akzeptanz:** Entweder `MQTT_ENABLED=true` plus `MQTT_HOST`, oder `KAFKA_ENABLED=true` plus `KAFKA_BOOTSTRAP_SERVERS`. Events verlassen den Collector, Fehler im Broker brechen den Collector nicht.
 
 ### G8 – PROD-Lesebetrieb
@@ -46,7 +46,7 @@
 
 - **Status:** in Arbeit (BDX-Seite geliefert)
 - **Ziel:** Aus der Promise-Akte fehlende Technik/Kalkulation im Quoter klären und mit `return_url` zurückkehren → Recompute.
-- **Stand:** R003: `QUOTER_UI_URL`, `build_quoter_work_url`, API `POST …/quoter-link`, Promise-UI Buttons + Return-Handling. Quoter-Repo muss `/work` und Fertig-Redirect noch liefern (siehe `docs/QUOTER_DEEP_LINK.md`).
+- **Stand:** R003 liegt auf `origin/main` (#188): `QUOTER_UI_URL`, `build_quoter_work_url`, API `POST …/quoter-link`, Promise-UI Buttons + Return-Handling. Quoter-Repo muss `/work` und Fertig-Redirect noch liefern (siehe `docs/QUOTER_DEEP_LINK.md`).
 - **Akzeptanz:** Gap „Im Quoter klären“ öffnet Deep Link; nach Save kehrt der Browser zur Akte zurück und Gaps/Evidence aktualisieren sich.
 
 ## Erledigt
@@ -67,7 +67,7 @@
 
 - **Status:** erledigt als Code (Sprint 003). Broker und Deploy sind G6 und G7.
 - **Ziel:** Events publizieren, Dashboard, Service-Layer-Write-back mit Audit.
-- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge bleiben aus, bis ein Operator `SL_DRY_RUN` in der echten `.env` setzt. Committete Dateien setzen das Flag nie auf `false`.
+- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge auf dem Host bleiben aus, bis ein Operator die Dry-Run-Sperre in der echten `.env` öffnet. `.env.example` auf `main` schaltet die Sperre aus (Zeile 24). Dieser Lauf ändert die Beispieldatei nicht.
 
 ## Geparkt
 
