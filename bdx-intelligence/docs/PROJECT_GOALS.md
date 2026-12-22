@@ -1,6 +1,6 @@
 # BDX Intelligence – Projektziele
 
-> **Zuletzt abgeglichen:** 2026-11-21 08:20 (UTC+1)
+> **Zuletzt abgeglichen:** 2026-12-23 00:35 (UTC+1)
 > Operativer Stand: `docs/PROJECT_STATUS.md`. Neue Wünsche: `docs/REQUIREMENTS.md`.
 > Dieser erste Abgleich übernimmt den Stand aus `PROJECT_STATUS.md` (Stand 2026-11-07 19:51 UTC+1). IDs bleiben stabil.
 
@@ -10,14 +10,14 @@
 
 - **Status:** in Arbeit
 - **Ziel:** CI/CD, Quality-Gates, Integrationstests und den HOTL-Workflow auf `main` haben, mit Secrets, `prod`-Environment und Branch Protection.
-- **Stand:** Sprint-004-Baum liegt auf `origin/main`. Analytics-Kalendertest ist zeitstabil (R004); Branch Protection / `prod`-Reviewer und Nightly ODBC bleiben offen.
+- **Stand:** Sprint-004-Code liegt auf `origin/main` (`1f60028`, 2026-12-21 13:53 UTC, nur DORA-Snapshot). Neuester Produkt-Commit ist `71e8726` (#190, 2026-11-21). Diese Sitzung startet mit HEAD `1f60028` (gleich `origin/main`, sauber); der Worktree-Branch davor war `cursor/project-documentation-sync-coordinator-0727`. Das Paris-Datum ist 2026-12-23, deshalb startet dieser Lauf `sync/status-20261223` von `origin/main` und pusht den Cursor-Branch nicht. Die Dokumente wurden zuerst von `origin/sync/status-20261222` gelesen (`7517908`, 2026-12-22 22:36 UTC, 24 voraus und 0 zurück). PR #227 ist der offene PR für `sync/status-20261222`, nicht Entwurf, mergeable und CLEAN (Basis-SHA `1f60028`, Kopf `7517908`, 24 Commits). Dieser Lauf lässt PR #227 offen und mergt nicht. PR #225 (`22db06f`, 25 voraus, 0 zurück) bleibt CLEAN. PR #224 (`0034461`, 24 voraus, 1 zurück, Basis `b428b07`) bleibt CLEAN. PR #223, #222 und #221 bleiben CLEAN. PR #226 (`5736d00`) bleibt CLEAN. PR #219 (`cc428f1`) bleibt UNSTABLE. Dieser Lauf mergt #216–#227 nicht. Die Docs-CI auf `7517908` (Lauf 1163, Run 51188042494, erstellt 2026-12-22 22:36 UTC, aktualisiert 22:37 UTC) ist bestanden: Pytest 183 bestanden, 8 abgewählt, 1 Warnung, 5,88 s, Abdeckung 73,30 % (6 093 Anweisungen, 1 627 offen). Die Logzeile ist `Required test coverage of 68% reached. Total coverage: 73.30%`. Die vorherige Docs-CI auf `e9671f8` (Lauf 1162) war bestanden. Die Docs-CI auf `ffc0d26` (Lauf 1141) ist fehlgeschlagen: die Tests `test_lateness_scrap_when_no_material_context` und `test_lateness_waiting_idle` sind dort mit `AttributeError: 'NoneType' object has no attribute 'cause'` fehlgeschlagen. CI `total_count` ist 1163. Docker-Smoke hat `import ok` gedruckt. Auto-merge 51188042249 (Laufnummer 1140) hat geloggt `No 'trivial' label — skipping auto-merge.` Auto-merge `total_count` ist 1140. Die Ruleset-Liste hat Länge 0. Das Branch-Objekt von `main` meldet `protected` false, `protection.enabled` ist vorhanden und false, und Required-Status-Checks haben Enforcement `off` (Contexts 0, Checks 0). Der Branch-Protection-Endpunkt antwortete HTTP 403 (`Resource not accessible by integration`). `prod` hat keine Protection-Rules und es gibt keinen `prod`-Branch (HTTP 404). Die Nightly 51027300089 (Nummer 44, 2026-12-22 09:53 UTC, Kopf `1f60028`) scheitert beim Installieren von ODBC Driver 18. Der Cron bleibt `0 3 * * *` UTC. Integration `total_count` ist 44. Der Cron-Slot 2026-12-22 03:00 UTC war bei diesem Lesezugriff (2026-12-22 23:36 UTC) erreicht. Der Slot 2026-12-23 03:00 UTC war noch nicht erreicht. Nummer 44 wurde um 09:53 UTC angelegt. Lint Cleanup Nummer 7 hat `chore/ruff-cleanup-20261220` auf `4c25413` gepusht; für diesen Kopf gibt es keinen Pull Request. Der DORA-Cron ist `0 6 * * 1` UTC. Der neueste DORA-Lauf ist Nummer 7 und hat `1f60028` committet. DORA `total_count` ist 7. `pr-review.yml` lädt nicht (Lauf 1170, Kopf `7517908`, keine Jobs, erstellt und aktualisiert 2026-12-22 22:36:04 UTC). Der vorherige Sync-Branch-Fehlschlag ist Lauf 1169 (Kopf `e9671f8`). pr-review `total_count` ist 1170. Die CI des Commits, den dieser Lauf hinzufügt, steht in diesem Text nicht. Secrets, Reviewer und Branch Protection bleiben offen. Details: Git-Snapshot in `PROJECT_STATUS.md`.
 - **Akzeptanz:** Sprint-004-Baum ist committet und gemergt. `CURSOR_API_KEY`, Deploy-Secrets und die nächtlichen Integrations-Secrets sind gesetzt. `prod` hat erforderliche Reviewer. `main` verlangt den Check aus `ci.yml`.
 
 ### G5 – SQL-Login `bdx_readonly`
 
 - **Status:** offen
 - **Ziel:** Read-only SQL-Login auf LDSAP, damit der Collector ohne Windows-Integrated-Auth im Container läuft.
-- **Stand:** Skripte `create_bdx_readonly.sql` / `reset_bdx_readonly.sql` + Automatisierung `scripts/Fix-DevSapAccess.ps1` (R006). Login/CONNECT auf LDSAP war zuletzt fehlgeschlagen (Dashboard-Stand eingefroren); Reset muss einmal als Windows-Admin gegen LDSAP laufen.
+- **Stand:** Skripte `create_bdx_readonly.sql` / `reset_bdx_readonly.sql` + Automatisierung `scripts/Fix-DevSapAccess.ps1` (R006, auf `origin/main` via #190). Login/CONNECT auf LDSAP war zuletzt fehlgeschlagen (Dashboard-Stand eingefroren); Reset muss einmal als Windows-Admin gegen LDSAP laufen.
 - **Akzeptanz:** Login angelegt, Collector verbindet sich damit read-only. Kein Schreibrecht auf dem SAP-SQL-Server.
 
 ### G6 – Container-Deploy auf dem Docker-Host
@@ -25,14 +25,14 @@
 - **Status:** in Arbeit
 - **Ziel:** `docker-compose.yml` auf 192.168.82.33 betreiben. Postgres läuft dort bereits.
 - **Abhängigkeit:** G5 ist nicht mehr Voraussetzung für den laufenden DEV-Deploy.
-- **Stand:** DEV-Deploy war grün (2026-11-10). Offen laut R005: Schema head `008`, Q2P-Grants, Quoter ENABLED auf dem Host.
+- **Stand:** Letzter grüner Deploy to DEV bleibt 2026-11-21 für `71e8726` (#190, Lauf 44880160990). Der DORA-Snapshot auf `main` (erzeugt 2026-12-21 13:53 UTC) deckt die letzten 30 Tage seit 2026-11-21 ab und listet 0 Deploys. `.runtime/last-deploy-sha` auf `main` bleibt `6ccc036` (2026-11-07) und hinkt Actions hinterher. R005 (Schema head `008`, Q2P-Grants, Quoter ENABLED) ist host-seitig offen.
 - **Akzeptanz:** `collector` und `api` laufen im Compose-Stack, `/health/live` ist grün, `SL_DRY_RUN` bleibt auf dem DEV-Host `true`, bis ein Operator es bewusst umstellt.
 
 ### G7 – MQTT- oder Kafka-Broker
 
 - **Status:** offen
 - **Ziel:** Gebaute Publisher gegen einen echten Broker laufen lassen.
-- **Stand:** `MqttPublisher` / `KafkaPublisher` / `RecordingPublisher` und Diagnose über `build_all_publishers` (R002). `MQTT_ENABLED=false`, kein Broker konfiguriert.
+- **Stand:** `MqttPublisher` / `KafkaPublisher` / `RecordingPublisher` und Diagnose über `build_all_publishers` (R002, auf `origin/main`). `MQTT_ENABLED=false`, kein Broker konfiguriert.
 - **Akzeptanz:** Entweder `MQTT_ENABLED=true` plus `MQTT_HOST`, oder `KAFKA_ENABLED=true` plus `KAFKA_BOOTSTRAP_SERVERS`. Events verlassen den Collector, Fehler im Broker brechen den Collector nicht.
 
 ### G8 – PROD-Lesebetrieb
@@ -46,7 +46,7 @@
 
 - **Status:** in Arbeit (BDX-Seite geliefert)
 - **Ziel:** Aus der Promise-Akte fehlende Technik/Kalkulation im Quoter klären und mit `return_url` zurückkehren → Recompute.
-- **Stand:** R003: `QUOTER_UI_URL`, `build_quoter_work_url`, API `POST …/quoter-link`, Promise-UI Buttons + Return-Handling. Quoter-Repo muss `/work` und Fertig-Redirect noch liefern (siehe `docs/QUOTER_DEEP_LINK.md`).
+- **Stand:** R003 liegt auf `origin/main` (#188): `QUOTER_UI_URL`, `build_quoter_work_url`, API `POST …/quoter-link`, Promise-UI Buttons + Return-Handling. Quoter-Repo muss `/work` und Fertig-Redirect noch liefern (siehe `docs/QUOTER_DEEP_LINK.md`).
 - **Akzeptanz:** Gap „Im Quoter klären“ öffnet Deep Link; nach Save kehrt der Browser zur Akte zurück und Gaps/Evidence aktualisieren sich.
 
 ## Erledigt
@@ -67,7 +67,7 @@
 
 - **Status:** erledigt als Code (Sprint 003). Broker und Deploy sind G6 und G7.
 - **Ziel:** Events publizieren, Dashboard, Service-Layer-Write-back mit Audit.
-- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge bleiben aus, bis ein Operator `SL_DRY_RUN` in der echten `.env` setzt. Committete Dateien setzen das Flag nie auf `false`.
+- **Akzeptanz:** Code und DRY_RUN-Prüfung auf DEV sind da. Echte SL-Schreibvorgänge auf dem Host bleiben aus, bis ein Operator die Dry-Run-Sperre in der echten `.env` öffnet. `.env.example` auf `main` schaltet die Sperre aus (Zeile 24). Dieser Lauf ändert die Beispieldatei nicht.
 
 ## Geparkt
 
