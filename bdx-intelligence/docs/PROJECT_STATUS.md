@@ -1,6 +1,6 @@
-﻿# BDX Intelligence – Project Status
+# BDX Intelligence – Project Status
 
-> **Zuletzt aktualisiert:** 2026-11-21 08:20 (UTC+1)
+> **Zuletzt aktualisiert:** 2026-12-26 21:36 (UTC+1)
 > _Diese Zeile muss bei jeder Bearbeitung dieses Dokuments auf das aktuelle Datum + Uhrzeit gesetzt werden (siehe `AGENTS.md`, Abschnitt „Dokumentation“)._
 
 | Sprint | Scope | Status |
@@ -8,12 +8,23 @@
 | 001 | SAP read-only collector, event store, REST/CLI | ✅ complete (operational on DEV) |
 | 002 | BDE adapter, machine adapter, incremental reading | ✅ complete (operational on DEV) |
 | 003 | Event publishing (MQTT/Kafka), dashboard UI, SAP write-back | ✅ complete (MQTT/Kafka built, no broker yet; write-back DRY_RUN-verified) |
-| 004 | CI/CD pipeline, quality-gate agents, integration tests, HOTL prompts | 🟡 built (uncommitted) — workflows + agents + scripts ready, not yet pushed/merged |
+| 004 | CI/CD pipeline, quality-gate agents, integration tests, HOTL prompts | 🟡 on `origin/main` — rulesets 0, `main` protection off, `prod` has no protection rules, nightly ODBC install fails, `pr-review.yml` does not load, lint-cleanup run 7 pushed `chore/ruff-cleanup-20261220` and failed to open a PR, latest docs pytest is run 1256 on `d8c3b07` and succeeded (183 passed, 8 deselected, 1 warning in 6.52 s, coverage 73.30 %) |
 | 005 | Quote-to-Promise cockpit (parallel inquiry evaluation) | ✅ merged – needs migration + Q2P SAP grants + optional Quoter on DEV |
 | Promise | Promise Platform (Offer/Gaps/Agents/Portal) | ✅ merged (#41) – deploy migrations `007`+`008`; vision: `docs/VISION_PROMISE_PLATFORM.md` |
+| Vorgang | Auftragsfenster, Belegung, gemeldeter Arbeitsgang | ✅ merged (#67) |
 | TBD | Multi-company SAP, SSO/SCIM, container deployment | ⬜ open (SQL login script ready) |
 
-Test suite: unit tests on SQLite in-memory + optional integration against DEV SAP/SL. Integration suite skips cleanly when DEV creds are absent.
+Test suite: unit tests on SQLite in-memory + optional integration against DEV SAP/SL. Integration suite skips cleanly when DEV creds are absent. CI coverage gate is 68 % (`ci.yml`). Ruff and mypy stay advisory (`continue-on-error`).
+
+## Git snapshot (reconciled 2026-12-26 21:36 (UTC+1))
+
+`origin/main` is `1f60028` (full `1f6002852702f5feb6dfce990ca352fbaa7bd5bb`, 2026-12-21 13:53:58 UTC, `docs(dora): weekly metrics snapshot`). The only change from parent `b428b07` is `bdx-intelligence/docs/dora-metrics.md`. That file covers the last 30 days since 2026-11-21, generated 2026-12-21 13:53 UTC: deploy frequency 0.00/day (0 deploys, 0 ok), cycle time 0.0 h, MTTR 61.1 min, change failure rate 0.0 %, CI flakiness 5.2 % (38/727), merged PRs 0. The recent-deploys and recent-merged-PR tables are empty. DORA schedule run 50815710589 (number 7, head `b428b07`, created 2026-12-21 13:53:29 UTC, updated 13:54:02 UTC) succeeded and produced this commit. Commit `1f60028` has five workflow runs: nightly integration 51027300089 (number 44), nightly integration 51300040366 (number 45), nightly integration 51560095492 (number 46), nightly integration 51766639901 (number 47), and nightly integration 51928368535 (number 48). The newest product commit remains `71e8726` (#190, 2026-11-21). Last green Deploy to DEV remains run 44880160990 for `71e8726` (updated 2026-11-21 07:27:01 UTC). This session's starting HEAD was `1f60028`, clean and equal to `origin/main`. The worktree branch before this reconcile was `cursor/project-documentation-sync-coordinator-3179`. The Paris date is 2026-12-26, so this run continues `sync/status-20261226` and leaves that cursor branch unpushed (`git ls-remote` for that ref was empty). Docs were read from `origin/sync/status-20261226` first. That branch is `d8c3b07` (full `d8c3b07f78555918fceb2a0d2076bc85c4a789ca`, 2026-12-26 19:35:52 UTC), 21 ahead and 0 behind `origin/main`. This run leaves `origin/main` unchanged. PR #231 is the open pull request for `sync/status-20261226`. It is open, not a draft, mergeable, and CLEAN (base sha `1f60028`, head `d8c3b07`, 21 commits). This run leaves PR #231 open and does not merge it. `origin/sync/status-20261225` is `c240070` (full `c24007052b30065e339492d158570bacf20bcb97`, 2026-12-25 22:34:20 UTC), 24 ahead and 0 behind. PR #230 is open, not a draft, mergeable, and CLEAN. This run leaves PR #230 open. `origin/sync/status-20261224` is `684362e` (full `684362ecf7af1a29ecfe22ee19584eeca35a7a7a`, 2026-12-24 22:36:54 UTC), 24 ahead and 0 behind. PR #229 is open, not a draft, mergeable, and CLEAN. This run leaves PR #229 open. `origin/sync/status-20261223` is `e5d6833` (full `e5d68334f771c619e8e580932cf4ba91dcb57bc1`, 2026-12-23 22:35:39 UTC), 24 ahead and 0 behind. PR #228 is open, not a draft, mergeable, and CLEAN. This run leaves PR #228 open. `origin/sync/status-20261222` is `7517908` (full `75179086380299d08989903fadf1672e09906ebb`, 2026-12-22 22:36:00 UTC), 24 ahead and 0 behind. PR #227 is open, not a draft, mergeable, and CLEAN. This run leaves PR #227 open. `origin/sync/status-20261221` is `22db06f` (full `22db06f0b7c0b7beb10a398758a9bf7d325a80bc`, 2026-12-21 22:40:21 UTC), 25 ahead and 0 behind. PR #225 is open, not a draft, mergeable, and CLEAN. This run leaves PR #225 open. `origin/sync/status-20261220` is `0034461` (full `00344616af7fba9180739a1988691732efb671a7`, 2026-12-20 22:35:04 UTC), 24 ahead and 1 behind. PR #224 is open, not a draft, mergeable, and CLEAN (base sha still `b428b07`). This run leaves PR #224 open. PR #223 (`fe54aaf`), PR #222 (`9d9a103`), and PR #221 (`daa16ed`) stay CLEAN, each 24 ahead and 1 behind. PR #226 on `cursor/sync-agent-integration-f8b3` stays open (head `5736d00`, full `5736d000b87188f3a5d018094ee38aa41a4cc3f5`, 1 ahead and 0 behind, base `1f60028`), mergeable and CLEAN. This run leaves that branch unpushed and leaves PR #226 open. PR #220 (`28e5efe`) stays CLEAN. PR #219 on `cursor/sync-agent-usage-08c7` stays open (head `cc428f1`, full `cc428f1c87cf115c1d08d178b6da4fedbc724a3b`, 1 ahead and 1 behind), mergeable and UNSTABLE. The pytest check on that head is still failure (completed 2026-12-15 00:05:20 UTC). This run leaves that branch unpushed. PR #218 (`d9727d1`, 25 ahead and 1 behind), PR #217 (`0228e80`, 24 ahead and 2 behind), and PR #216 (`eb89003`, 24 ahead and 2 behind) stay CLEAN. PRs #216–#231 stay open.
+
+Docs CI on `d8c3b07` (run 51998050630, number 1256, pull_request, created 2026-12-26 19:35:58 UTC, updated 19:36:53 UTC) succeeded. Pytest: 183 passed, 8 deselected, 1 warning in 6.52 s. Coverage stayed above the gate: 73.30 % (6 093 statements, 1 627 missed). The log line is `Required test coverage of 68% reached. Total coverage: 73.30%`. The previous docs CI on `ea4f5ee` (run 51990697864, number 1255, created 2026-12-26 18:34:52 UTC, updated 18:35:42 UTC) succeeded (183 passed, 8 deselected, 1 warning in 5.79 s, coverage 73.30 %). The earlier docs CI on `73529f1` (run 51871747576, number 1237, created 2026-12-26 00:35:55 UTC, updated 00:36:49 UTC) failed (2 failed, 181 passed, 8 deselected, 1 warning in 7.06 s, coverage 73.05 %). `tests/test_diagnosis.py::test_lateness_scrap_when_no_material_context` and `tests/test_diagnosis.py::test_lateness_waiting_idle` failed with `AttributeError: 'NoneType' object has no attribute 'cause'`. This read is 2026-12-26 20:35 UTC. CI `total_count` is 1256. Ruff and mypy stayed advisory success. Docker smoke built the image and the Verify entrypoint step printed `import ok`. Auto-merge 51998050628 (workflow run number 1233, created 2026-12-26 19:35:58 UTC, updated 19:36:27 UTC) succeeded on `d8c3b07`. Its log line is `No 'trivial' label — skipping auto-merge.` Auto-merge `total_count` is 1233. `pr-review.yml` did not load (run 51998045404, number 1263, head `d8c3b07`, zero jobs, event push, created and updated 2026-12-26 19:35:55 UTC): the "Fetch PR diff" step has two `env` blocks. The previous sync-branch failure is run 1262 (51990692114, head `ea4f5ee`, zero jobs). pr-review `total_count` is 1263. The CI of the commit this run adds is absent from this text.
+
+Nightly integration 51928368535 (number 48, head `1f60028`, event schedule, created 2026-12-26 09:29:32 UTC, updated 09:29:44 UTC) fails in "Install ODBC Driver 18" (`gpg: cannot open '/dev/tty': No such device or address`, exit 2) before pytest. The cron in `integration.yml` is `0 3 * * *` UTC. The previous schedule run is number 47 (2026-12-25 09:57:13 UTC, head `1f60028`). No schedule run was created at 2026-12-22 03:00 UTC. Number 48 is the newest schedule run. Integration `total_count` is 48. This read is 2026-12-26 20:35 UTC. The 2026-12-22 03:00 UTC slot had been reached. The 2026-12-23 03:00 UTC slot had been reached. No schedule run was created at 2026-12-23 03:00 UTC. Number 45 was created at 2026-12-23 09:38:53 UTC. The 2026-12-24 03:00 UTC slot had been reached. No schedule run was created at 2026-12-24 03:00 UTC. Number 46 was created at 2026-12-24 09:54:47 UTC. The 2026-12-25 03:00 UTC slot had been reached. No schedule run was created at 2026-12-25 03:00 UTC. Number 47 was created at 2026-12-25 09:57:13 UTC. The 2026-12-26 03:00 UTC slot had been reached. No schedule run was created at 2026-12-26 03:00 UTC. Number 48 was created at 2026-12-26 09:29:32 UTC. Lint Cleanup 50610163427 (number 7, head `b428b07`, event schedule, created 2026-12-20 09:54:55 UTC) pushed `origin/chore/ruff-cleanup-20261220` at `4c25413` (1 ahead and 1 behind) and then failed to open a pull request. No pull request exists for that head. The cron in `lint-cleanup.yml` is `0 4 * * 0` UTC. This run leaves that branch unpushed. Queued and in-progress workflow lists were empty (count 0). The DORA cron in `dora.yml` is `0 6 * * 1` UTC. The latest DORA workflow run is number 7 (50815710589). DORA `total_count` is 7.
+
+The branch object for `main` reports `protected` false. `protection.enabled` is present and false. `required_status_checks.enforcement_level` is `off`, with contexts length 0 and checks length 0. The ruleset list length is 0. The branch-protection endpoint returned HTTP 403 (`Resource not accessible by integration`), so this run records the branch-object fields only. The `prod` environment has `protection_rules` length 0. There is no `prod` branch (HTTP 404). 217 open pull requests (69 drafts), 0 open issues. Title split: 209 `docs: reconcile project status and goals`, 5 `docs: reconcile project status, goals and requirements`, and one each of `docs: update PROJECT_STATUS.md – Sprint 004 complete`, `docs: reconcile project status, goals and requirements with main`, and `docs: Projektstatus, Ziele und Anforderungen an main abgleichen`. Highest number is #231. 235 remote tips are not in `origin/main` (181 `cursor/`, 47 `sync/status-*`, 7 `chore/ruff-cleanup-*`). This run continues `sync/status-20261226`.
 
 ---
 
@@ -63,8 +74,8 @@ detect production order changes idempotently, and expose results via REST API an
 | REST: `/orders` (state, open-only default, `/summary`, `/{doc_entry}` with history), `/events` (+`/summary`), `/machines` (+`/{id}`, `/{id}/live`), `/bde/records`, `/runs` | ✅ | |
 | Optional API key (`API_KEY`, `X-API-Key` header or `?api_key=`) | ✅ | empty = open (LAN only) |
 | `/health` reports collector freshness, machine feed, publisher | ✅ | |
-| **SAP Service Layer write-back** (release / close / cancel / report-production) | ✅ | `sap_sl/operations.py` with `sl_operations` audit table (migration 003); CLI `release`/`close`/`cancel`/`report-production`/`sl-operations`; REST `POST /api/v1/service-layer/orders/{doc_entry}/{release,close,cancel,report-production}` + `GET /service-layer/operations`. **DRY_RUN-verified against DEV** (no real writes); `SL_DRY_RUN=false` enables real writes |
-| Dockerfile + docker-compose.yml | ✅ written, ⬜ **not deployed** | needs SQL login `bdx_readonly` (script in `docs/sql/create_bdx_readonly.sql`) |
+| **SAP Service Layer write-back** (release / close / cancel / report-production) | ✅ | `sap_sl/operations.py` with `sl_operations` audit table (migration 003); CLI `release`/`close`/`cancel`/`report-production`/`sl-operations`; REST `POST /api/v1/service-layer/orders/{doc_entry}/{release,close,cancel,report-production}` + `GET /service-layer/operations`. **DRY_RUN-verified against DEV** (no real writes). Real writes stay off while the dry-run guard is on; only an operator turns that guard off in the host `.env`. |
+| Dockerfile + docker-compose.yml | ✅ on `origin/main` | Last green Deploy to DEV remains 2026-11-21 for `#190` (`71e8726`, run 44880160990, updated 07:27:01 UTC). The DORA snapshot on `main` (generated 2026-12-21 13:53 UTC) covers the last 30 days since 2026-11-21 and lists 0 deploys. `.runtime/last-deploy-sha` on `main` is still `6ccc036` (2026-11-07) and lags Actions. Container SQL login (G5) and host steps (R005) remain. |
 
 ## Sprint 005 – Quote-to-Promise Cockpit  ✅ Merged
 
@@ -103,15 +114,15 @@ set `QUOTER_ENABLED=true` + `QUOTER_BASE_URL=http://<docker-host>:8020`; open `h
 | API `/api/v1/promise/*` + `/api/v1/portal/{token}` | ✅ | portal is token-scoped, no API key |
 | UI `/promise` + `/portal/{token}` | ✅ | |
 | Vision doc | ✅ | `docs/VISION_PROMISE_PLATFORM.md` |
-| Quoter Deep Link Contract | 🟡 BDX geliefert | Spec: `docs/QUOTER_DEEP_LINK.md`. BDX: `QUOTER_UI_URL`, `POST /api/v1/promise/offers/{id}/quoter-link`, Promise-UI „Im Quoter klären“ + Return→Recompute (R003/G10). Quoter `/work` + Fertig-Redirect noch offen. |
+| Quoter Deep Link Contract | 🟡 BDX geliefert | Spec: `docs/QUOTER_DEEP_LINK.md`. BDX: `QUOTER_UI_URL`, `POST /api/v1/promise/offers/{id}/quoter-link`, Promise-UI „Im Quoter klären“ + Return→Recompute (R003/G10), on `origin/main` via #188. Quoter `/work` + Fertig-Redirect noch offen. |
 
 **Deploy notes**: `alembic upgrade head` (`007`+`008`); open `/promise`; publish contract then share portal link.
 
 ## Vorgangsleitstand
 
-`/vorgang` zeichnet offene Fertigungsaufträge als Balken von Start bis Fällig, die Maschinenbelegung im selben Fenster und den Arbeitsgang, den XMSK an der Maschine meldet. Meldungen (offline, Störung, überfällig) lassen sich in der Sitzung quittieren. SAP-Arbeitsgangfolgen und Kapazitätsstunden sind nicht angebunden; die Ansicht erfindet sie nicht.
+`/vorgang` zeichnet offene Fertigungsaufträge als Balken von Start bis Fällig, die Maschinenbelegung im selben Fenster und den Arbeitsgang, den XMSK an der Maschine meldet. Meldungen (offline, Störung, überfällig) lassen sich in der Sitzung quittieren. SAP-Arbeitsgangfolgen und Kapazitätsstunden sind nicht angebunden; die Ansicht erfindet sie nicht. Merged as #67.
 
-## Sprint 004 – CI/CD pipeline, quality-gate agents, HOTL workflow  🟡 Built (uncommitted)
+## Sprint 004 – CI/CD pipeline, quality-gate agents, HOTL workflow  🟡 On origin/main
 
 **Goal**: Take the human out of the loop for everything except SAP-safety approvals —
 automate lint/type/test/coverage gates, add nightly integration tests against
@@ -122,39 +133,29 @@ code quality) without needing a database or SAP.
 
 | Feature | Status | Notes |
 |---|---|---|
-| **`.github/workflows/ci.yml`** | ✅ written | push/PR to `main`: ruff (lint + format check), mypy on `src/bdx`, pytest with `--cov-fail-under=80`, Docker build smoke test (imports `bdx`). Working dir = `bdx-intelligence/` |
-| **`.github/workflows/integration.yml`** | ✅ written | nightly cron `0 3 * * *` + `workflow_dispatch`; installs ODBC Driver 18 on Ubuntu, runs `pytest -m integration`; SL_DRY_RUN forced `true` by fixture — no real SAP writes possible |
-| **`.github/workflows/deploy-dev.yml`** | ✅ written | push to `main` → build image (`ghcr.io/<repo>/bdx-intelligence:dev` + `:sha-<sha>`), push to GHCR, SSH to DEV host, `docker compose pull`, run migrations, recreate `collector` + `api`, smoke test `/health/live` + `bdx-collect diagnose`. **Aborts if DEV `.env` has `SL_DRY_RUN=false`** |
+| **`.github/workflows/ci.yml`** | ✅ on `origin/main` | push/PR to `main`: ruff (lint + format check), mypy on `src/bdx`, pytest with `--cov-fail-under=68`, Docker build smoke test (imports `bdx`). Working dir = `bdx-intelligence/`. Ruff and mypy are advisory (`continue-on-error`). |
+| **`.github/workflows/integration.yml`** | 🟡 on `origin/main`, nightly red | nightly cron `0 3 * * *` + `workflow_dispatch`; installs ODBC Driver 18 on Ubuntu, runs `pytest -m integration`; dry-run guard forced on by fixture — no real SAP writes possible. Latest run 51928368535 (number 48, `1f60028`, event schedule, created 2026-12-26 09:29:32 UTC) fails in the ODBC install (`gpg: cannot open '/dev/tty': No such device or address`, exit 2) before pytest. The previous schedule run is number 47 (2026-12-25 09:57:13 UTC). No schedule run was created at 2026-12-22 03:00 UTC. Number 48 is the newest schedule run. The 2026-12-22 03:00 UTC slot had been reached at this read. The 2026-12-23 03:00 UTC slot had been reached. No schedule run was created at 2026-12-23 03:00 UTC. Number 45 was created at 2026-12-23 09:38:53 UTC. The 2026-12-24 03:00 UTC slot had been reached. No schedule run was created at 2026-12-24 03:00 UTC. Number 46 was created at 2026-12-24 09:54:47 UTC. The 2026-12-25 03:00 UTC slot had been reached. No schedule run was created at 2026-12-25 03:00 UTC. Number 47 was created at 2026-12-25 09:57:13 UTC. The 2026-12-26 03:00 UTC slot had been reached. No schedule run was created at 2026-12-26 03:00 UTC. Number 48 was created at 2026-12-26 09:29:32 UTC. This read is 2026-12-26 20:35 UTC. |
+| **`.github/workflows/deploy-dev.yml`** | ✅ on `origin/main` | push to `main` → build image (`ghcr.io/<repo>/bdx-intelligence:dev` + `:sha-<sha>`), push to GHCR, SSH to DEV host, `docker compose pull`, run migrations, recreate `collector` + `api`, smoke test `/health/live` + `bdx-collect diagnose`. Aborts if the DEV host `.env` has the dry-run guard turned off. Last green run remains 2026-11-21 for `#190` (run 44880160990, updated 07:27:01 UTC). The current DORA snapshot lists 0 deploys in its 30-day window. |
 | **`.github/workflows/deploy-prod.yml`** | ✅ written | `workflow_dispatch` only; `prod` environment with required reviewers; extra inputs `run_migrations` and `confirm_sl_write` (must be `true`); pulls chosen `image_tag`, optional migrations, recreate services, smoke `/health/live` |
 | **`.github/workflows/ci-triage.yml`** | ✅ written | `workflow_run` on failed CI → `scripts/ci_triage.py` fetches failed job logs, runs a Cursor cloud agent (`composer-2.5`) to produce a root-cause comment, posts it on the PR. Opt-in via `CURSOR_API_KEY` secret (no-op + green without it) |
-| **`.github/workflows/pr-review.yml`** | ✅ written | on PR open/sync/reopen → `scripts/pr_review.py` runs two Cursor cloud agents (bug review + security review) on the diff, posts ONE combined comment. Advisory only — branch protection does the blocking via `ci.yml` |
+| **`.github/workflows/pr-review.yml`** | 🟡 file does not load | Intended path: on PR open/sync/reopen → `scripts/pr_review.py` posts one advisory comment. The "Fetch PR diff" step contains two `env` blocks, so GitHub rejects the workflow file before any job starts. Latest failure on today's sync branch: run 51998045404 (number 1263, head `d8c3b07`, zero jobs, event push, created and updated 2026-12-26 19:35:55 UTC). The previous sync-branch failure is run 1262 (51990692114, head `ea4f5ee`, zero jobs). An earlier failure exists on PR #226 (run 50816088177, pr-review number 1137, head `5736d00`, zero jobs). |
 | **`.github/workflows/auto-merge.yml`** | ✅ written | PR labeled `trivial` + only test/doc files + no protected paths (`sap_sl/`, `db/`, `alembic/`, `Dockerfile`, `docker-compose.yml`, `.env.example`, `pyproject.toml`) → `gh pr merge --squash --auto --delete-branch` |
-| **`.github/workflows/dora.yml`** | ✅ written | weekly Mon 06:00 UTC → `scripts/dora_metrics.py` computes deploy frequency, cycle time, MTTR, change-failure rate, CI flakiness from GitHub data, commits `docs/dora-metrics.md` |
-| **Quality-gate agents** (`src/bdx/agents/`) | ✅ written | `base.py` (Severity/Status/Finding/CheckResult), `docs.py` (DocumentationAgent: README, required docs, status freshness ≤90 d, module + public-symbol docstrings, API routes vs `ARCHITECTURE.md`, env vars vs `ARCHITECTURE.md`), `tests.py` (TestAgent: shells out to pytest, parses JUnit XML + coverage.json, gates ≥80 % overall / ≥50 % per module / ≤10 % skipped), `quality.py` (QualityAgent: ruff JSON, mypy, smell scan — TODO without owner, `print()` in prod, empty `except:`), `runner.py` (AgentRunner + RunnerReport, JSON serialisable, exit 0/1/2). Pure static — no DB/SAP import |
+| **`.github/workflows/dora.yml`** | ✅ on `origin/main` | weekly Mon 06:00 UTC → `scripts/dora_metrics.py` computes deploy frequency, cycle time, MTTR, change-failure rate, CI flakiness from GitHub data, commits `docs/dora-metrics.md`. Latest snapshot on `main`: `1f60028` (2026-12-21 13:53 UTC). Latest workflow run is number 7 (50815710589, 2026-12-21 13:53 UTC, head `b428b07`). The 2026-12-21 06:00 UTC slot had been reached. The run was created at 13:53 UTC. |
+| **Quality-gate agents** (`src/bdx/agents/`) | ✅ on `origin/main` | `base.py` (Severity/Status/Finding/CheckResult), `docs.py` (DocumentationAgent: README, required docs, status freshness ≤90 d, module + public-symbol docstrings, API routes vs `ARCHITECTURE.md`, env vars vs `ARCHITECTURE.md`), `tests.py` (TestAgent: shells out to pytest, parses JUnit XML + coverage.json, gates ≥80 % overall / ≥50 % per module / ≤10 % skipped), `quality.py` (QualityAgent: ruff JSON, mypy, smell scan — TODO without owner, `print()` in prod, empty `except:`), `runner.py` (AgentRunner + RunnerReport, JSON serialisable, exit 0/1/2). Pure static — no DB/SAP import |
 | **CLI `bdx-collect check`** | ✅ written | `check` (all agents), `check-docs`, `check-tests`, `check-quality`; each accepts `--json <path>` for a CI artifact; exit code 0 passed / 1 warned / 2 failed |
 | **Integration tests** (`tests/integration/`) | ✅ written | `test_sap_read.py` (open-order count 700–1500, incremental <10 s, write guard raises `PermissionError`), `test_sl_contract.py` (SL login + release/close/cancel/report-production DRY_RUN audited to `sl_operations`), `conftest.py` skips the whole suite unless `SAP_DB_*`, `SL_*`, `POSTGRES_DSN` are set |
 | **HOTL Cursor prompts** (`.cursor/prompts/`) | ✅ written | `from-notion-spec.mdc` (Notion spec → tasks → implement → PR → update Notion), `triage-issue.mdc` (label + branch + first task), `feature.mdc`, `bugfix.mdc`, `refactor.mdc`, `testgen.mdc` |
 | **`AGENTS.md` + `.cursor/rules/bdx-conventions.mdc`** | ✅ written | canonical agent guide: SAP safety hard rules, architecture invariants, event naming, mandatory test pattern, code style, HOTL workflow, "never" list |
 | **Helper scripts** (`scripts/`) | ✅ written | `ci_triage.py`, `pr_review.py`, `create_pr.py` (diff-based PR body via Cursor SDK), `dora_metrics.py` |
-| **`pyproject.toml` / `docker-compose.yml` tweaks** | 🟡 uncommitted | small ruff/format-driven edits + dev extras wiring; not yet committed |
+| **`pyproject.toml` / `docker-compose.yml` tweaks** | ✅ on `origin/main` | ruff/format-driven edits and dev extras are committed |
 | **PROD migration guard** (`alembic/env.py`) | ✅ written | refuses to migrate against PROD DSN (`SAP_MODE=prod` + `POSTGRES_DSN_PROD`) unless `ALEMBIC_ALLOW_PROD=1`; `deploy-prod.yml` sets it only when the human checks the `run_migrations` approval input |
 
 ### Sprint 004 — status & open items
 
-* **Nothing is committed yet.** `git status` shows the workflow files, `scripts/`,
-  `tests/integration/`, `tests/test_agents.py`, `src/bdx/agents/`, `AGENTS.md`,
-  `.cursor/prompts/*` and `.cursor/rules/*` as **untracked**, and
-  `docker-compose.yml` + `pyproject.toml` as **modified**. Local `main` is 1
-  commit ahead of `origin/main` (the Sprint 002/003 bundle).
-* **Required repo secrets before first run**: `CURSOR_API_KEY` (triage + PR
-  review), `DEV_SSH_HOST/USER/KEY/DEPLOY_PATH`, `PROD_SSH_*`,
-  `SAP_DB_*`, `SL_*`, `POSTGRES_DSN` (for nightly integration).
-* **Required repo settings**: `prod` GitHub environment with required
-  reviewers; branch protection on `main` requiring `ci.yml` status checks.
-* **First action to land Sprint 004**: stage + commit the new tree, open a PR
-  (it will touch `pyproject.toml` → not auto-mergeable → CODEOWNER review).
-
-
+* The Sprint 004 tree is on `origin/main` (`1f60028`). The Sprint 004 files are committed on that tree. This run continues `sync/status-20261226` and reads the docs from `origin/sync/status-20261226` first. `origin/sync/status-20261226` is `d8c3b07` (PR #231, 21 ahead and 0 behind, CLEAN). `origin/sync/status-20261225` is `c240070` (PR #230, 24 ahead and 0 behind, CLEAN). `origin/sync/status-20261224` is `684362e` (PR #229, 24 ahead and 0 behind, CLEAN). `origin/sync/status-20261223` is `e5d6833` (PR #228, 24 ahead and 0 behind, CLEAN). `origin/sync/status-20261222` is `7517908` (PR #227, 24 ahead and 0 behind, CLEAN). `origin/sync/status-20261221` is `22db06f` (PR #225, 25 ahead and 0 behind, CLEAN). PR #231 for `sync/status-20261226` is open, not a draft, mergeable, and CLEAN at head `d8c3b07` (21 ahead and 0 behind). `origin/sync/status-20261220` is `0034461` (PR #224, 24 ahead and 1 behind, CLEAN). `origin/sync/status-20261219` is `fe54aaf` (PR #223, 24 ahead and 1 behind, CLEAN). `origin/sync/status-20261218` is `9d9a103` (PR #222, 24 ahead and 1 behind, CLEAN). `origin/sync/status-20261217` is `daa16ed` (PR #221, 24 ahead and 1 behind, CLEAN). PR #226 on `cursor/sync-agent-integration-f8b3` stays open and CLEAN. The newest product commit remains `71e8726` (#190).
+* Ruleset list length is 0. The `main` branch object reports `protected` false, `protection.enabled` false, and required-status-check enforcement `off` with empty contexts and checks. The branch-protection endpoint returned HTTP 403. The `prod` environment has no protection rules. Repo secrets for triage, deploy, and nightly integration remain an operator step.
+* Nightly integration last ran on `1f60028` (run 48, 2026-12-26 09:29 UTC) and fails while installing ODBC Driver 18, before pytest. The cron is `0 3 * * *` UTC. The previous schedule run is number 47 (2026-12-25 09:57 UTC). No schedule run was created at 2026-12-22 03:00 UTC. Number 48 is the newest schedule run. The 2026-12-22 03:00 UTC slot had been reached at this read. The 2026-12-23 03:00 UTC slot had been reached. No schedule run was created at 2026-12-23 03:00 UTC. Number 45 was created at 2026-12-23 09:38 UTC. The 2026-12-24 03:00 UTC slot had been reached. No schedule run was created at 2026-12-24 03:00 UTC. Number 46 was created at 2026-12-24 09:54 UTC. The 2026-12-25 03:00 UTC slot had been reached. No schedule run was created at 2026-12-25 03:00 UTC. Number 47 was created at 2026-12-25 09:57 UTC. The 2026-12-26 03:00 UTC slot had been reached. No schedule run was created at 2026-12-26 03:00 UTC. Number 48 was created at 2026-12-26 09:29 UTC. Lint Cleanup run 7 (2026-12-20 09:54 UTC) pushed `chore/ruff-cleanup-20261220` (`4c25413`) and failed to open a pull request because GitHub Actions is not permitted to create pull requests. This read is 2026-12-26 20:35 UTC. See the git snapshot for the run ids. DORA run 7 (2026-12-21 13:53 UTC) succeeded and committed `1f60028`. This reconcile leaves the workflows unchanged.
+* Docs CI on `sync/status-20261226` head `d8c3b07` is run 1256 (51998050630) and succeeded. Pytest: 183 passed, 8 deselected, 1 warning in 6.52 s, coverage 73.30 % (6 093 statements, 1 627 missed). The log line is `Required test coverage of 68% reached. Total coverage: 73.30%`. The previous docs CI on `ea4f5ee` is run 1255 and succeeded (183 passed, coverage 73.30 %). The earlier docs CI on `73529f1` is run 1237 and failed (2 failed, 181 passed, coverage 73.05 %). `tests/test_diagnosis.py::test_lateness_scrap_when_no_material_context` and `tests/test_diagnosis.py::test_lateness_waiting_idle` failed with `AttributeError: 'NoneType' object has no attribute 'cause'`. Docker smoke built the image and the Verify entrypoint step printed `import ok`. Auto-merge workflow run 1233 (database 51998050628) on `d8c3b07` succeeded and logged `No 'trivial' label — skipping auto-merge.` `pr-review.yml` stays unloaded (run 1263, head `d8c3b07`, zero jobs) while the "Fetch PR diff" step has two `env` blocks. This reconcile leaves that workflow and the product code unchanged. The CI of the commit this run adds is absent from this text.
 
 ## Operational status (DEV, verified 2026-11-07)
 
@@ -178,12 +179,13 @@ code quality) without needing a database or SAP.
 
 ## Data use (2026-11-21)
 
-Cloud-Anforderungen R001–R004 im Code geliefert (Branch `cursor/data-use-requirements-f097`):
+R001–R004 and R006 are on `origin/main` (#188, #190). They are not waiting on a feature branch.
 
 - Health/Diagnose: Alembic-Revision + Warnung `SAP_MODE=prod` ohne `POSTGRES_DSN_PROD`
 - `RecordingPublisher` + Publisher-Exports; Diagnose nutzt MQTT/Kafka
 - Quoter Deep-Link (API + Promise-UI); `QUOTER_UI_URL` in `.env.example`
 - Analytics: stabiler Kalender-Test; CLI `bdx-collect seed-shift-calendar`
+- SAP-Login-Reset: `scripts/Fix-DevSapAccess.ps1` und `scripts/fix-dev-sap-access.sh` (R006)
 - Offen host-seitig: R005 (Schema `008`, Q2P-Grants, Quoter ENABLED), Broker (G7), PROD-PG (G8)
 
 ## Open items / next steps
@@ -191,13 +193,13 @@ Cloud-Anforderungen R001–R004 im Code geliefert (Branch `cursor/data-use-requi
 | Item | Notes |
 |---|---|
 | **R005 DEV host enablement** | `alembic upgrade head` → `008`; run `docs/sql/grant_q2p_readonly.sql`; set `QUOTER_ENABLED=true` + `QUOTER_BASE_URL`; optional `bdx-collect seed-shift-calendar` |
-| **Commit + merge Sprint 004** | Sprint-004 tree is on `origin/main`; remaining: branch protection, `prod` reviewers, nightly ODBC |
+| **Sprint 004 ops** | Tree is on `origin/main` (`1f60028`). Remaining: `main` protection is off (rulesets 0, required checks not enforced), `prod` reviewers (none configured), nightly ODBC install, `pr-review.yml` duplicate `env`, lint-cleanup PR creation (run 7 pushed `chore/ruff-cleanup-20261220`, no pull request). Latest docs pytest run 1256 on `d8c3b07` succeeded (183 passed, 8 deselected, 1 warning in 6.52 s, coverage 73.30 %). Run 1255 on `ea4f5ee` succeeded. Run 1237 on `73529f1` failed. Nightly run 48 on `1f60028` failed in the ODBC install. The 2026-12-26 03:00 UTC slot had been reached; no schedule run was created at that slot. Number 48 was created at 2026-12-26 09:29 UTC. |
 | **Configure repo secrets + environments** | `CURSOR_API_KEY`, `DEV_SSH_*`, `PROD_SSH_*`, `SAP_DB_*`, `SL_*`, `POSTGRES_DSN`; `prod` env with required reviewers; branch protection requiring `ci.yml` |
 | SQL login `bdx_readonly` on LDSAP | Reset/collect via `scripts/Fix-DevSapAccess.ps1` (Windows admin + Docker context `remote-prod`). Template: `docs/sql/reset_bdx_readonly.sql` (no password in git). Host-only collect: `scripts/fix-dev-sap-access.sh`. |
-| Deploy `docker-compose.yml` on 192.168.82.33 | after the SQL login exists; PG is already there |
+| Deploy on 192.168.82.33 | Last green Deploy to DEV remains 2026-11-21 for `#190` (run 44880160990, updated 07:27:01 UTC). The current DORA snapshot lists 0 deploys in its 30-day window. `.runtime/last-deploy-sha` on `main` is `6ccc036` and lags Actions. R005 is still open on the host. |
 | MQTT / Kafka broker | set `MQTT_ENABLED=true`+`MQTT_HOST` or `KAFKA_ENABLED=true`+`KAFKA_BOOTSTRAP_SERVERS`; `pip install -e .[mqtt]` / `.[kafka]` |
 | Run collector against PROD | read-only; but **needs a separate PG database** (or mode-prefixed `source_key`) to avoid mixing DEV/PROD data in `order_state`. Currently only single-order probes done |
-| SAP write-back real use | set `SL_DRY_RUN=false` (currently `false` in `.env` — change to `true` for safety until explicitly needed); operations: release/close/cancel/report-production |
+| SAP write-back real use | Real Service Layer writes stay off until an operator turns the dry-run guard off in the host `.env`. `.env.example` on `main` turns that guard off (line 24). This reconcile does not change that file. Operations: release/close/cancel/report-production. |
 | Multi-company SAP, SSO/SCIM | TBD |
 | Machine `User`/operator and `LastProdEnd` are empty in the feed | needs MDE-side configuration |
 
@@ -227,9 +229,10 @@ bdx-intelligence/
 │   ├── agents/            # Sprint 004: quality-gate agents (docs, tests, quality, runner)
 │   ├── api/               # FastAPI app, routes, static/dashboard.html
 │   └── cli/               # bdx-collect (incl. check / check-docs / check-tests / check-quality)
-├── alembic/               # migrations 001, 002, 003 (sl_operations)
-├── tests/                 # 103 unit tests + tests/integration/ (8 DEV SAP/SL tests)
-├── scripts/               # ci_triage.py, pr_review.py, create_pr.py, dora_metrics.py
+├── alembic/               # migrations 001–008
+├── tests/                 # unit tests on SQLite; tests/integration/ skipped without DEV creds
+├── scripts/               # ci_triage.py, pr_review.py, create_pr.py, dora_metrics.py,
+│                          #   Fix-DevSapAccess.ps1, fix-dev-sap-access.sh
 ├── Dockerfile, docker-compose.yml
 ├── AGENTS.md              # canonical agent guide (SAP safety, invariants, workflow)
 └── docs/                  # ARCHITECTURE, SAP_MAPPING, PROJECT_STATUS, PROJECT_GOALS, REQUIREMENTS (+ dora-metrics.md weekly)
@@ -239,7 +242,7 @@ Repo-root (sibling of `bdx-intelligence/`):
 
 ```
 ├── .github/workflows/     # ci, integration, deploy-dev, deploy-prod, ci-triage,
-│                          #   pr-review, auto-merge, dora
+│                          #   pr-review, auto-merge, dora, lint-cleanup
 └── .cursor/
     ├── prompts/           # from-notion-spec, triage-issue, feature, bugfix, refactor, testgen, sync-coordinator
     ├── rules/             # bdx-conventions.mdc, dev-sync.mdc (alwaysApply)
