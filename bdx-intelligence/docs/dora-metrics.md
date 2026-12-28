@@ -1,14 +1,14 @@
 # DORA Metrics — BDX-Intelligence
 
-_Last 30 days (since 2026-11-21, generated 2026-12-21 13:53 UTC)_
+_Last 30 days (since 2026-11-28, generated 2026-12-28 15:13 UTC)_
 
 | Metric | Value |
 |---|---|
 | Deploy frequency | 0.00 / day (0 deploys, 0 ok) |
 | Cycle time (median) | 0.0 h |
-| MTTR (median) | 61.1 min |
+| MTTR (median) | 60.6 min |
 | Change failure rate | 0.0 % |
-| CI flakiness (failed runs) | 5.2 % (38/727) |
+| CI flakiness (failed runs) | 5.2 % (38/724) |
 | Merged PRs | 0 |
 
 ## Recent deploys
